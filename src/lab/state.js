@@ -19,9 +19,10 @@ export const PRESET_SCENARIOS = [
       username: 'amorgan',
       birthdate: '1994-05-14',
       pet: 'Buster',
-      previousPassword: ''
+      previousPassword: '',
     },
-    description: 'Classic enterprise password combining a top dictionary word, Title Case, L33tspeak (a→@, o→0), an ascending digit sequence (123), and a trailing bang (!).'
+    description:
+      'Classic enterprise password combining a top dictionary word, Title Case, L33tspeak (a→@, o→0), an ascending digit sequence (123), and a trailing bang (!).',
   },
   {
     id: 'xkcd-passphrase',
@@ -33,9 +34,10 @@ export const PRESET_SCENARIOS = [
       username: 'amorgan',
       birthdate: '1994-05-14',
       pet: 'Buster',
-      previousPassword: ''
+      previousPassword: '',
     },
-    description: 'Four concatenated English words. Naive character entropy claims >117 bits, whereas Honest MDL prices the four Zipf-weighted lexical lookups + transitions at ~45 bits.'
+    description:
+      'Four concatenated English words. Naive character entropy claims >117 bits, whereas Honest MDL prices the four Zipf-weighted lexical lookups + transitions at ~45 bits.',
   },
   {
     id: 'spatial-walk',
@@ -47,9 +49,10 @@ export const PRESET_SCENARIOS = [
       username: 'amorgan',
       birthdate: '1994-05-14',
       pet: 'Buster',
-      previousPassword: ''
+      previousPassword: '',
     },
-    description: 'Appears to mix digits and letters arbitrarily, but traces three adjacent vertical columns down a standard QWERTY keyboard.'
+    description:
+      'Appears to mix digits and letters arbitrarily, but traces three adjacent vertical columns down a standard QWERTY keyboard.',
   },
   {
     id: 'pii-rotation',
@@ -61,9 +64,10 @@ export const PRESET_SCENARIOS = [
       username: 'amorgan',
       birthdate: '1994-05-14',
       pet: 'Buster',
-      previousPassword: 'Summer2024!'
+      previousPassword: 'Summer2024!',
     },
-    description: 'Demonstrates forced 90-day password rotation where the user increments a single digit from their leaked Previous Password ("Summer2024!"), collapsing MDL entropy via the Edit Distance Transducer.'
+    description:
+      'Demonstrates forced 90-day password rotation where the user increments a single digit from their leaked Previous Password ("Summer2024!"), collapsing MDL entropy via the Edit Distance Transducer.',
   },
   {
     id: 'xkcd-troubador',
@@ -75,9 +79,10 @@ export const PRESET_SCENARIOS = [
       username: 'amorgan',
       birthdate: '1994-05-14',
       pet: 'Buster',
-      previousPassword: ''
+      previousPassword: '',
     },
-    description: 'The iconic XKCD #936 password: a single dictionary word ("troubador") with Title Case, two l33t substitutions (o→0, a→4), and two trailing characters.'
+    description:
+      'The iconic XKCD #936 password: a single dictionary word ("troubador") with Title Case, two l33t substitutions (o→0, a→4), and two trailing characters.',
   },
   {
     id: 'true-random',
@@ -89,10 +94,11 @@ export const PRESET_SCENARIOS = [
       username: 'amorgan',
       birthdate: '1994-05-14',
       pet: 'Buster',
-      previousPassword: ''
+      previousPassword: '',
     },
-    description: 'Uncorrelated characters across all four character classes that resist dictionary, spatial, sequence, and PII compression.'
-  }
+    description:
+      'Uncorrelated characters across all four character classes that resist dictionary, spatial, sequence, and PII compression.',
+  },
 ];
 
 class LabStateStore {
@@ -105,7 +111,7 @@ class LabStateStore {
       attackerConfig: { ...DEFAULT_ATTACKER_CONFIG },
       piiContext: { ...initialPreset.pii },
       previewHypothesisId: null, // Temporary hover preview ID
-      pinnedHypothesisId: null   // Clicked/locked hypothesis ID
+      pinnedHypothesisId: null, // Clicked/locked hypothesis ID
     };
     this.listeners = new Set();
     this._recompute();
@@ -127,7 +133,12 @@ class LabStateStore {
   _recompute() {
     const { password, attackerConfig, piiContext } = this.state;
     this.solution = solvePasswordMDL(password, attackerConfig, piiContext, 5);
-    this.counterfactuals = computeCounterfactuals(password, attackerConfig, piiContext, this.solution);
+    this.counterfactuals = computeCounterfactuals(
+      password,
+      attackerConfig,
+      piiContext,
+      this.solution
+    );
 
     // Compute individual attacker module sensitivity deltas (how many bits each toggle saves the attacker)
     this.moduleDeltas = {};
@@ -146,7 +157,7 @@ class LabStateStore {
     let displayedDerivation = this.solution.optimal;
 
     if (activeHypId) {
-      const found = this.solution.hypotheses.find(h => h.id === activeHypId);
+      const found = this.solution.hypotheses.find((h) => h.id === activeHypId);
       if (found) displayedDerivation = found;
     }
 
@@ -156,7 +167,7 @@ class LabStateStore {
       displayedDerivation,
       isPreviewingAlternative: displayedDerivation.id !== this.solution.optimal.id,
       counterfactuals: this.counterfactuals,
-      moduleDeltas: this.moduleDeltas
+      moduleDeltas: this.moduleDeltas,
     };
   }
 
@@ -173,7 +184,7 @@ class LabStateStore {
   }
 
   loadPreset(presetId) {
-    const preset = PRESET_SCENARIOS.find(p => p.id === presetId);
+    const preset = PRESET_SCENARIOS.find((p) => p.id === presetId);
     if (!preset) return;
     this.state.password = preset.password;
     this.state.activePresetId = preset.id;
@@ -188,7 +199,7 @@ class LabStateStore {
   toggleAttackerModule(moduleKey, enabled) {
     this.state.attackerConfig = {
       ...this.state.attackerConfig,
-      [moduleKey]: enabled
+      [moduleKey]: enabled,
     };
     this.state.previewHypothesisId = null;
     this.state.pinnedHypothesisId = null;
@@ -199,7 +210,7 @@ class LabStateStore {
   updatePiiField(field, value) {
     this.state.piiContext = {
       ...this.state.piiContext,
-      [field]: value
+      [field]: value,
     };
     this._recompute();
     this._notify();

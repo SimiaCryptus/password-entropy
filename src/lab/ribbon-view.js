@@ -6,12 +6,12 @@
  */
 
 const CATEGORY_META = {
-  dict:    { label: 'Lexical / Dict', badge: 'm_dict', colorClass: 'cat-dict' },
-  walk:    { label: 'Keyboard Walk',  badge: 'm_walk', colorClass: 'cat-walk' },
-  seq:     { label: 'Sequence',       badge: 'm_seq',  colorClass: 'cat-seq' },
-  rep:     { label: 'Repetition',     badge: 'm_rep',  colorClass: 'cat-rep' },
-  pii:     { label: 'Personal Info',  badge: 'm_pii',  colorClass: 'cat-pii' },
-  charset: { label: 'Raw Charset',    badge: 'm_char', colorClass: 'cat-charset' }
+  dict: { label: 'Lexical / Dict', badge: 'm_dict', colorClass: 'cat-dict' },
+  walk: { label: 'Keyboard Walk', badge: 'm_walk', colorClass: 'cat-walk' },
+  seq: { label: 'Sequence', badge: 'm_seq', colorClass: 'cat-seq' },
+  rep: { label: 'Repetition', badge: 'm_rep', colorClass: 'cat-rep' },
+  pii: { label: 'Personal Info', badge: 'm_pii', colorClass: 'cat-pii' },
+  charset: { label: 'Raw Charset', badge: 'm_char', colorClass: 'cat-charset' },
 };
 
 function escapeHtml(str) {
@@ -42,17 +42,18 @@ export function renderRibbonView(container, snapshot, onResetPreview) {
 
   const segments = displayedDerivation.segments;
 
-  const blocksHtml = segments.map((seg, idx) => {
-    const meta = CATEGORY_META[seg.category] || CATEGORY_META.charset;
-    const charIndices = seg.end - seg.start === 1
-      ? `idx ${seg.start}`
-      : `idx ${seg.start}..${seg.end - 1}`;
+  const blocksHtml = segments
+    .map((seg, idx) => {
+      const meta = CATEGORY_META[seg.category] || CATEGORY_META.charset;
+      const charIndices =
+        seg.end - seg.start === 1 ? `idx ${seg.start}` : `idx ${seg.start}..${seg.end - 1}`;
 
-    // Render vertical stack of layers (Base generator + any Case / L33t / Edit transducers)
-    const layersHtml = seg.layers.map((layer, lIdx) => {
-      const isBase = layer.type === 'base';
-      const layerBadge = isBase ? 'Layer 1 · Base' : `Layer ${lIdx + 1} · Transducer`;
-      return `
+      // Render vertical stack of layers (Base generator + any Case / L33t / Edit transducers)
+      const layersHtml = seg.layers
+        .map((layer, lIdx) => {
+          const isBase = layer.type === 'base';
+          const layerBadge = isBase ? 'Layer 1 · Base' : `Layer ${lIdx + 1} · Transducer`;
+          return `
         <div class="stack-layer-card layer-type-${layer.type}">
           <div class="layer-top-row">
             <span class="layer-kind-badge">${layerBadge}</span>
@@ -64,9 +65,10 @@ export function renderRibbonView(container, snapshot, onResetPreview) {
           <div class="layer-formula">${escapeHtml(layer.formula)}</div>
         </div>
       `;
-    }).join('<div class="stack-connector-line">↓</div>');
+        })
+        .join('<div class="stack-connector-line">↓</div>');
 
-    return `
+      return `
       <!-- Markov Transition Arrow -->
       <div class="transition-node" title="Markov State Transition Cost: -log₂ P(${escapeHtml(seg.transitionLabel)})">
         <div class="trans-arrow-line"></div>
@@ -74,7 +76,7 @@ export function renderRibbonView(container, snapshot, onResetPreview) {
           <span class="trans-label">${idx === 0 ? 'START →' : '→'}</span>
           <span class="trans-bits">+${seg.transitionBits.toFixed(1)}b</span>
         </div>
-        <div class="trans-prob">P=${(seg.transitionProb ? (seg.transitionProb * 100).toFixed(0) : '100')}%</div>
+        <div class="trans-prob">P=${seg.transitionProb ? (seg.transitionProb * 100).toFixed(0) : '100'}%</div>
       </div>
 
       <!-- Segment Column with Vertical Transducer Stack -->
@@ -102,12 +104,13 @@ export function renderRibbonView(container, snapshot, onResetPreview) {
         </div>
       </div>
     `;
-  }).join('');
+    })
+    .join('');
 
   // Build the exact MDL summation ledger equation string
-  const equationParts = segments.map(seg =>
-    `[${seg.transitionBits.toFixed(1)}b + ${seg.totalDataBits.toFixed(1)}b]`
-  ).join(' + ');
+  const equationParts = segments
+    .map((seg) => `[${seg.transitionBits.toFixed(1)}b + ${seg.totalDataBits.toFixed(1)}b]`)
+    .join(' + ');
 
   container.innerHTML = `
     <div class="ribbon-header-bar">
@@ -117,12 +120,15 @@ export function renderRibbonView(container, snapshot, onResetPreview) {
           Optimal MDL derivation path π* showing base generators, stacked mutation transducers, and Markov transition costs
         </span>
       </div>
-      ${isPreviewingAlternative ? `
+      ${
+        isPreviewingAlternative
+          ? `
         <div class="preview-banner">
           <span>Viewing Alternative Hypothesis: <strong>${escapeHtml(displayedDerivation.label)} (${displayedDerivation.totalBits.toFixed(1)} bits)</strong></span>
           <button type="button" class="reset-preview-btn" id="resetPreviewBtn">Return to Optimal Model</button>
         </div>
-      ` : `
+      `
+          : `
         <div class="color-legend-pills">
           <span class="legend-chip cat-dict">Dictionary</span>
           <span class="legend-chip cat-walk">Keyboard Walk</span>
@@ -131,7 +137,8 @@ export function renderRibbonView(container, snapshot, onResetPreview) {
           <span class="legend-chip cat-trans">Transducer Layer</span>
           <span class="legend-chip cat-charset">Raw Charset</span>
         </div>
-      `}
+      `
+      }
     </div>
 
     <div class="ribbon-scroll-viewport">

@@ -10,38 +10,38 @@ const MODULE_TOGGLE_DEFS = [
     key: 'useDictionary',
     title: 'Knows English & Leaked Password Dictionary',
     code: 'm_dict-f',
-    desc: 'Zipf-weighted dictionary of common English words, names, and top leaked password roots.'
+    desc: 'Zipf-weighted dictionary of common English words, names, and top leaked password roots.',
   },
   {
     key: 'useL33t',
     title: 'Knows L33tspeak & Case Mutation Transducers',
     code: 'T_sub / T_case',
-    desc: 'Inverts common substitutions (a→@, o→0, e→3, s→$) and Title/ALL-CAPS modifiers.'
+    desc: 'Inverts common substitutions (a→@, o→0, e→3, s→$) and Title/ALL-CAPS modifiers.',
   },
   {
     key: 'useKeyboard',
     title: 'Knows Spatial Keyboard Layouts (QWERTY / Dvorak)',
     code: 'm_walk',
-    desc: 'Models physical keyboard adjacency graphs to compress straight walks and column sweeps.'
+    desc: 'Models physical keyboard adjacency graphs to compress straight walks and column sweeps.',
   },
   {
     key: 'usePatterns',
     title: 'Knows Sequences, Calendar Years & Repetitions',
     code: 'm_seq / m_rep',
-    desc: 'Compresses arithmetic sequences (1234, abcd), years (1990–2029), and repeated tokens.'
+    desc: 'Compresses arithmetic sequences (1234, abcd), years (1990–2029), and repeated tokens.',
   },
   {
     key: 'usePii',
     title: 'Knows Personal Context & Edit-Distance Mutations',
     code: 'm_pii / T_edit',
-    desc: 'Uses target metadata and Damerau-Levenshtein fuzzy matching (d ≤ 2) against Previous Password.'
+    desc: 'Uses target metadata and Damerau-Levenshtein fuzzy matching (d ≤ 2) against Previous Password.',
   },
   {
     key: 'useCharFreq',
     title: 'Knows Natural Character & Symbol Frequencies',
     code: 'm_freq',
-    desc: 'Weights raw characters by corpus frequency (e.g., trailing "!" costs far less than "~").'
-  }
+    desc: 'Weights raw characters by corpus frequency (e.g., trailing "!" costs far less than "~").',
+  },
 ];
 
 function escapeAttr(str) {
@@ -61,7 +61,8 @@ export function renderAttackerPanel(container, snapshot, actions) {
   if (!container.dataset.initialized) {
     container.dataset.initialized = 'true';
 
-    const togglesHtml = MODULE_TOGGLE_DEFS.map(mod => `
+    const togglesHtml = MODULE_TOGGLE_DEFS.map(
+      (mod) => `
       <label class="attacker-toggle-row" for="toggle-${mod.key}">
         <div class="toggle-check-col">
           <input
@@ -83,7 +84,8 @@ export function renderAttackerPanel(container, snapshot, actions) {
           <span class="delta-badge" id="delta-${mod.key}">0.0b</span>
         </div>
       </label>
-    `).join('');
+    `
+    ).join('');
 
     container.innerHTML = `
       <div class="panel-split-grid">
@@ -188,14 +190,14 @@ export function renderAttackerPanel(container, snapshot, actions) {
     `;
 
     // Wire checkbox listeners
-    container.querySelectorAll('input[data-module-key]').forEach(checkbox => {
+    container.querySelectorAll('input[data-module-key]').forEach((checkbox) => {
       checkbox.addEventListener('change', (e) => {
         actions.onToggleModule(e.target.dataset.moduleKey, e.target.checked);
       });
     });
 
     // Wire PII text input listeners
-    container.querySelectorAll('input[data-pii-field]').forEach(input => {
+    container.querySelectorAll('input[data-pii-field]').forEach((input) => {
       input.addEventListener('input', (e) => {
         actions.onUpdatePii(e.target.dataset.piiField, e.target.value);
       });
@@ -227,7 +229,7 @@ export function renderAttackerPanel(container, snapshot, actions) {
     }
   }
 
-  container.querySelectorAll('input[data-pii-field]').forEach(input => {
+  container.querySelectorAll('input[data-pii-field]').forEach((input) => {
     const field = input.dataset.piiField;
     const newVal = piiContext[field] || '';
     if (document.activeElement !== input && input.value !== newVal) {

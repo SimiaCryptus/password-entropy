@@ -25,7 +25,12 @@ const DISRUPTION_CHARS = ['9', '7', '#', '?', 'K', 'v', 'Z', '&', 'X'];
  *   deltaBits: number
  * }>}
  */
-export function computeCounterfactuals(password, attackerConfig = {}, piiContext = {}, currentSolution = null) {
+export function computeCounterfactuals(
+  password,
+  attackerConfig = {},
+  piiContext = {},
+  currentSolution = null
+) {
   if (!password || password.length === 0) return [];
 
   const sol = currentSolution || solvePasswordMDL(password, attackerConfig, piiContext);
@@ -50,7 +55,7 @@ export function computeCounterfactuals(password, attackerConfig = {}, piiContext
         newPassword: newPwd,
         currentBits: baseBits,
         newBits: newSol.honestBits,
-        deltaBits
+        deltaBits,
       });
     }
   }
@@ -62,7 +67,7 @@ export function computeCounterfactuals(password, attackerConfig = {}, piiContext
     const midChar = password[midOffset];
 
     if (seg.category === 'walk') {
-      const replacement = midChar === '9' ? '7' : (/\d/.test(midChar) ? '8' : 'K');
+      const replacement = midChar === '9' ? '7' : /\d/.test(midChar) ? '8' : 'K';
       const mutated = password.slice(0, midOffset) + replacement + password.slice(midOffset + 1);
       testCandidate(
         mutated,
@@ -100,14 +105,20 @@ export function computeCounterfactuals(password, attackerConfig = {}, piiContext
     } else if (seg.category === 'dict' && segLen >= 4) {
       // Insert a non-l33t consonant/symbol inside the dictionary word to split it into two non-words
       const disruptor = midChar === 'q' ? 'x' : 'q';
-      const mutated = password.slice(0, midOffset) + disruptor.toUpperCase() + password.slice(midOffset);
+      const mutated =
+        password.slice(0, midOffset) + disruptor.toUpperCase() + password.slice(midOffset);
       testCandidate(
         mutated,
         `Split Dictionary Word "${seg.token}"`,
         `"${seg.token}" compresses to ${seg.totalDataBits.toFixed(1)} bits via dictionary/transducer lookup. Inserting '${disruptor.toUpperCase()}' in the middle fractures the lexical match.`,
         seg.token
       );
-    } else if (seg.category === 'charset' && segLen === 1 && seg.end === password.length && (seg.token === '!' || seg.token === '@')) {
+    } else if (
+      seg.category === 'charset' &&
+      segLen === 1 &&
+      seg.end === password.length &&
+      (seg.token === '!' || seg.token === '@')
+    ) {
       const replacement = '~';
       const mutated = password.slice(0, seg.start) + replacement;
       testCandidate(

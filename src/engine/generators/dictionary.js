@@ -4,7 +4,11 @@
  */
 
 import { lookupWord, getTopDictionaryWords } from '../../data/dictionary.js';
-import { generateNormalizedForms, evaluateEditDistanceTransducer, computeCaseModifier } from './transducers.js';
+import {
+  generateNormalizedForms,
+  evaluateEditDistanceTransducer,
+  computeCaseModifier,
+} from './transducers.js';
 
 const TOP_WORDS_FOR_FUZZY = getTopDictionaryWords(180);
 
@@ -43,8 +47,8 @@ export function evaluateDictionaryGenerators(password, start, end, config) {
         title: `Dictionary Word`,
         detail: `"${entry.word}" (rank #${entry.rank})`,
         formula: `-log₂ P_dict("${entry.word}")`,
-        bits: baseBits
-      }
+        bits: baseBits,
+      },
     ];
 
     if (form.caseLayer) layers.push(form.caseLayer);
@@ -61,7 +65,7 @@ export function evaluateDictionaryGenerators(password, start, end, config) {
       baseBits,
       totalDataBits,
       summary: hasMut ? `Dict("${entry.word}") + Mut` : `Dict("${entry.word}")`,
-      layers
+      layers,
     });
   }
 
@@ -85,7 +89,7 @@ export function evaluateDictionaryGenerators(password, start, end, config) {
               title: 'Dictionary Word',
               detail: `"${entry.word}" (rank #${entry.rank})`,
               formula: `-log₂ P_dict("${entry.word}")`,
-              bits: baseBits
+              bits: baseBits,
             },
             {
               type: 'edit',
@@ -93,8 +97,8 @@ export function evaluateDictionaryGenerators(password, start, end, config) {
               title: `Edit Transducer (d=${edit.distance})`,
               detail: edit.editDesc,
               formula: `L_γ(1) + log₂(|s|) + log₂(|Σ|)`,
-              bits: edit.bitCost
-            }
+              bits: edit.bitCost,
+            },
           ];
 
           if (caseMod.bits > 0) {
@@ -104,7 +108,7 @@ export function evaluateDictionaryGenerators(password, start, end, config) {
               title: 'Case Modifier',
               detail: caseMod.detail,
               formula: caseMod.formula,
-              bits: caseMod.bits
+              bits: caseMod.bits,
             });
           }
 
@@ -118,7 +122,7 @@ export function evaluateDictionaryGenerators(password, start, end, config) {
             baseBits,
             totalDataBits,
             summary: `Dict("${entry.word}") + Edit(d=1)`,
-            layers
+            layers,
           });
           break;
         }

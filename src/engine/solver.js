@@ -38,7 +38,7 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
       totalBits: 0,
       modelBits: 0,
       dataBits: 0,
-      segments: []
+      segments: [],
     };
     return {
       password: '',
@@ -50,7 +50,7 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
       taxPercent: 0,
       optimal: emptyOpt,
       hypotheses: [],
-      naive
+      naive,
     };
   }
 
@@ -70,7 +70,7 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
     modelBits: 0,
     dataBits: 0,
     segments: [],
-    signature: ''
+    signature: '',
   });
 
   for (let i = 0; i < n; i++) {
@@ -83,9 +83,13 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
       for (const edge of outgoingEdges) {
         // Merge consecutive raw charset segments only if we don't already have a direct edge covering both
         // (Avoids artificially fracturing a random string into 1-char segments with repeated transition costs)
-        if (state.lastCategory === 'charset' && edge.category === 'charset' && state.segments.length > 0) {
+        if (
+          state.lastCategory === 'charset' &&
+          edge.category === 'charset' &&
+          state.segments.length > 0
+        ) {
           const prevSeg = state.segments[state.segments.length - 1];
-          if (prevSeg.moduleId === edge.moduleId && (edge.end - prevSeg.start) <= 8) {
+          if (prevSeg.moduleId === edge.moduleId && edge.end - prevSeg.start <= 8) {
             continue;
           }
         }
@@ -101,7 +105,7 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
           transitionBits: trans.bits,
           transitionProb: trans.prob,
           transitionLabel: trans.label,
-          totalSegmentBits: segBits
+          totalSegmentBits: segBits,
         };
 
         const nextSig = state.signature
@@ -115,7 +119,7 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
           modelBits: nextModel,
           dataBits: nextData,
           segments: [...state.segments, segmentRecord],
-          signature: nextSig
+          signature: nextSig,
         });
       }
     }
@@ -147,17 +151,20 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
 
   for (const path of finalPaths) {
     // Structural key based on segment boundaries & module types
-    const structKey = path.segments.map(s => `${s.start}-${s.end}:${s.category}`).join('|');
+    const structKey = path.segments.map((s) => `${s.start}-${s.end}:${s.category}`).join('|');
     if (!seenStructures.has(structKey)) {
       seenStructures.add(structKey);
       distinctHypotheses.push({
         id: `hyp-${distinctHypotheses.length + 1}`,
         rank: distinctHypotheses.length + 1,
-        label: distinctHypotheses.length === 0 ? 'Optimal MDL Model' : `Runner-Up Model #${distinctHypotheses.length + 1}`,
+        label:
+          distinctHypotheses.length === 0
+            ? 'Optimal MDL Model'
+            : `Runner-Up Model #${distinctHypotheses.length + 1}`,
         totalBits: path.totalBits,
         modelBits: path.modelBits,
         dataBits: path.dataBits,
-        segments: path.segments
+        segments: path.segments,
       });
       if (distinctHypotheses.length >= kBest - 1) break;
     }
@@ -166,7 +173,7 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
   // Always append the Naive Model as a reference hypothesis if not identical
   distinctHypotheses.push({
     ...naive.derivation,
-    rank: distinctHypotheses.length + 1
+    rank: distinctHypotheses.length + 1,
   });
 
   const optimal = distinctHypotheses[0];
@@ -185,6 +192,6 @@ export function solvePasswordMDL(password, attackerConfig = {}, piiContext = {},
     taxPercent,
     optimal,
     hypotheses: distinctHypotheses,
-    naive
+    naive,
   };
 }

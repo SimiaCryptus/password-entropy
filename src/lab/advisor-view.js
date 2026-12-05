@@ -40,7 +40,9 @@ export function renderAdvisorView(container, snapshot, onApplyPassword) {
     return;
   }
 
-  const cardsHtml = counterfactuals.map((item, idx) => `
+  const cardsHtml = counterfactuals
+    .map(
+      (item, idx) => `
     <div class="advisor-suggestion-card">
       <div class="suggestion-top">
         <span class="suggestion-title">${escapeHtml(item.title)}</span>
@@ -62,7 +64,9 @@ export function renderAdvisorView(container, snapshot, onApplyPassword) {
         </button>
       </div>
     </div>
-  `).join('');
+  `
+    )
+    .join('');
 
   container.innerHTML = `
     <div class="attacker-card advisor-card">
@@ -80,7 +84,7 @@ export function renderAdvisorView(container, snapshot, onApplyPassword) {
     </div>
   `;
 
-  container.querySelectorAll('.apply-edit-btn').forEach(btn => {
+  container.querySelectorAll('.apply-edit-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.dataset.newPwdIdx, 10);
       const target = counterfactuals[idx];

@@ -113,7 +113,11 @@ export function formatCrackTime(bits, guessesPerSec = 1e10) {
   }
   const years = days / 365.25;
   if (years < 1000) {
-    return { label: `${years < 10 ? years.toFixed(1) : Math.round(years)} years`, tier: 'strong', seconds };
+    return {
+      label: `${years < 10 ? years.toFixed(1) : Math.round(years)} years`,
+      tier: 'strong',
+      seconds,
+    };
   }
   if (years < 1e6) {
     return { label: `${(years / 1e3).toFixed(1)}k years`, tier: 'strong', seconds };

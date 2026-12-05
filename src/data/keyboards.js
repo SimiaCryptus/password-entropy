@@ -8,21 +8,21 @@ const QWERTY_ROWS = [
   { y: 0, xOffset: 0.0, normal: '`1234567890-=', shifted: '~!@#$%^&*()_+' },
   { y: 1, xOffset: 0.5, normal: 'qwertyuiop[]\\', shifted: 'QWERTYUIOP{}|' },
   { y: 2, xOffset: 0.75, normal: "asdfghjkl;'", shifted: 'ASDFGHJKL:"' },
-  { y: 3, xOffset: 1.25, normal: 'zxcvbnm,./', shifted: 'ZXCVBNM<>?' }
+  { y: 3, xOffset: 1.25, normal: 'zxcvbnm,./', shifted: 'ZXCVBNM<>?' },
 ];
 
 const DVORAK_ROWS = [
   { y: 0, xOffset: 0.0, normal: '`1234567890[]', shifted: '~!@#$%^&*(){}' },
   { y: 1, xOffset: 0.5, normal: "',.pyfgcrl/=\\", shifted: '"<>PYFGCRL?+|' },
   { y: 2, xOffset: 0.75, normal: 'aoeuidhtns-', shifted: 'AOEUIDHTNS_' },
-  { y: 3, xOffset: 1.25, normal: ';qjkxbmwvz', shifted: ':QJKXBMWVZ' }
+  { y: 3, xOffset: 1.25, normal: ';qjkxbmwvz', shifted: ':QJKXBMWVZ' },
 ];
 
 const NUMPAD_ROWS = [
   { y: 0, xOffset: 0, normal: '789/', shifted: '789/' },
   { y: 1, xOffset: 0, normal: '456*', shifted: '456*' },
   { y: 2, xOffset: 0, normal: '123-', shifted: '123-' },
-  { y: 3, xOffset: 0, normal: '0.+', shifted: '0.+' }
+  { y: 3, xOffset: 0, normal: '0.+', shifted: '0.+' },
 ];
 
 /**
@@ -54,7 +54,7 @@ function buildLayout(name, rows, keyCount) {
 export const KEYBOARD_LAYOUTS = [
   buildLayout('QWERTY', QWERTY_ROWS, 47),
   buildLayout('Dvorak', DVORAK_ROWS, 47),
-  buildLayout('Numpad', NUMPAD_ROWS, 15)
+  buildLayout('Numpad', NUMPAD_ROWS, 15),
 ];
 
 /**
@@ -158,14 +158,18 @@ export function analyzeKeyboardWalk(span) {
       shiftChanges,
       isColumnSweep: columnJumps > 0,
       keyCount: layout.keyCount,
-      pathDesc: columnJumps > 0
-        ? `${layout.name} column sweep (${columnJumps + 1} cols)`
-        : turns === 0
-          ? `${layout.name} straight walk`
-          : `${layout.name} walk (${turns} turn${turns > 1 ? 's' : ''})`
+      pathDesc:
+        columnJumps > 0
+          ? `${layout.name} column sweep (${columnJumps + 1} cols)`
+          : turns === 0
+            ? `${layout.name} straight walk`
+            : `${layout.name} walk (${turns} turn${turns > 1 ? 's' : ''})`,
     };
 
-    if (!bestWalk || (candidate.turns + candidate.shiftChanges) < (bestWalk.turns + bestWalk.shiftChanges)) {
+    if (
+      !bestWalk ||
+      candidate.turns + candidate.shiftChanges < bestWalk.turns + bestWalk.shiftChanges
+    ) {
       bestWalk = candidate;
     }
   }

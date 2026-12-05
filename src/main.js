@@ -29,11 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabButtons = document.querySelectorAll('[data-tab-target]');
   const tabPanels = document.querySelectorAll('.tab-view-panel');
 
-  tabButtons.forEach(btn => {
+  tabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.tabTarget;
-      tabButtons.forEach(b => b.classList.toggle('active', b === btn));
-      tabPanels.forEach(panel => {
+      tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      tabPanels.forEach((panel) => {
         panel.style.display = panel.id === targetId ? 'block' : 'none';
       });
     });
@@ -41,7 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render preset scenario chips
   function renderPresets(activePresetId) {
-    presetBar.innerHTML = PRESET_SCENARIOS.map(preset => `
+    presetBar.innerHTML = PRESET_SCENARIOS.map(
+      (preset) => `
       <button
         type="button"
         class="preset-chip ${preset.id === activePresetId ? 'active' : ''}"
@@ -50,9 +51,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="preset-chip-badge">${preset.badge}</span>
         <code class="preset-chip-pwd">${preset.label}</code>
       </button>
-    `).join('');
+    `
+    ).join('');
 
-    presetBar.querySelectorAll('.preset-chip').forEach(chip => {
+    presetBar.querySelectorAll('.preset-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         labStore.loadPreset(chip.dataset.presetId);
       });
@@ -65,18 +67,26 @@ document.addEventListener('DOMContentLoaded', () => {
       charRulerEl.innerHTML = '<span class="ruler-empty">0 chars</span>';
       return;
     }
-    const cells = password.split('').map((ch, i) => `
+    const cells = password
+      .split('')
+      .map(
+        (ch, i) => `
       <span class="ruler-cell">
         <span class="ruler-char">${ch === ' ' ? '␣' : ch.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>
         <span class="ruler-idx">${i}</span>
       </span>
-    `).join('');
+    `
+      )
+      .join('');
     charRulerEl.innerHTML = cells;
   }
 
   // Primary password input events
   pwdInput.addEventListener('input', (e) => {
-    labStore.setPassword(e.target.value, 'Custom password evaluation under Minimum Description Length.');
+    labStore.setPassword(
+      e.target.value,
+      'Custom password evaluation under Minimum Description Length.'
+    );
   });
 
   let isPasswordVisible = true;
@@ -121,12 +131,12 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAttackerPanel(attackerContainer, snapshot, {
       onToggleModule: (key, enabled) => labStore.toggleAttackerModule(key, enabled),
       onUpdatePii: (field, val) => labStore.updatePiiField(field, val),
-      onSelectPreset: (presetId) => labStore.loadPreset(presetId)
+      onSelectPreset: (presetId) => labStore.loadPreset(presetId),
     });
 
     renderHypothesesView(hypothesesContainer, snapshot, {
       onHoverHypothesis: (hypId) => labStore.setPreviewHypothesis(hypId),
-      onPinHypothesis: (hypId) => labStore.togglePinHypothesis(hypId)
+      onPinHypothesis: (hypId) => labStore.togglePinHypothesis(hypId),
     });
   });
 
@@ -136,22 +146,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (demoComponent && demoEventLog) {
     demoComponent.addEventListener('entropy-change', (e) => {
       const { honestBits, naiveBits, taxBits, isStrong, recommendation } = e.detail;
-      demoEventLog.textContent = JSON.stringify({
-        honestBits: Number(honestBits.toFixed(2)),
-        naiveBits: Number(naiveBits.toFixed(2)),
-        humanPredictabilityTaxBits: Number(taxBits.toFixed(2)),
-        meetsMinimumThreshold: isStrong,
-        segments: e.detail.derivation.segments.map(s => ({
-          token: s.token,
-          generator: s.moduleId,
-          bits: Number(s.totalSegmentBits.toFixed(2))
-        })),
-        topCounterfactual: recommendation ? {
-          title: recommendation.title,
-          deltaBits: Number(recommendation.deltaBits.toFixed(2)),
-          suggestedPassword: recommendation.newPassword
-        } : null
-      }, null, 2);
+      demoEventLog.textContent = JSON.stringify(
+        {
+          honestBits: Number(honestBits.toFixed(2)),
+          naiveBits: Number(naiveBits.toFixed(2)),
+          humanPredictabilityTaxBits: Number(taxBits.toFixed(2)),
+          meetsMinimumThreshold: isStrong,
+          segments: e.detail.derivation.segments.map((s) => ({
+            token: s.token,
+            generator: s.moduleId,
+            bits: Number(s.totalSegmentBits.toFixed(2)),
+          })),
+          topCounterfactual: recommendation
+            ? {
+                title: recommendation.title,
+                deltaBits: Number(recommendation.deltaBits.toFixed(2)),
+                suggestedPassword: recommendation.newPassword,
+              }
+            : null,
+        },
+        null,
+        2
+      );
     });
   }
 });

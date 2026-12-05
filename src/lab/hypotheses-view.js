@@ -28,22 +28,27 @@ export function renderHypothesesView(container, snapshot, actions) {
     return;
   }
 
-  const maxBits = Math.max(...hypotheses.map(h => h.totalBits), 1);
+  const maxBits = Math.max(...hypotheses.map((h) => h.totalBits), 1);
 
-  const rowsHtml = hypotheses.map((hyp, index) => {
-    const isOptimal = index === 0;
-    const isSelected = displayedDerivation.id === hyp.id;
-    const isPinned = pinnedHypothesisId === hyp.id;
-    const widthPct = Math.min(100, Math.max(6, (hyp.totalBits / maxBits) * 100));
+  const rowsHtml = hypotheses
+    .map((hyp, index) => {
+      const isOptimal = index === 0;
+      const isSelected = displayedDerivation.id === hyp.id;
+      const isPinned = pinnedHypothesisId === hyp.id;
+      const widthPct = Math.min(100, Math.max(6, (hyp.totalBits / maxBits) * 100));
 
-    const segSummaryPills = hyp.segments.map(s => `
+      const segSummaryPills = hyp.segments
+        .map(
+          (s) => `
       <span class="hyp-seg-chip cat-${s.category}">
         <span class="chip-mod">${escapeHtml(s.summary)}</span>
         <span class="chip-bits">${s.totalSegmentBits.toFixed(1)}b</span>
       </span>
-    `).join('<span class="hyp-plus">+</span>');
+    `
+        )
+        .join('<span class="hyp-plus">+</span>');
 
-    return `
+      return `
       <div
         class="hypothesis-row ${isSelected ? 'is-selected' : ''} ${isPinned ? 'is-pinned' : ''}"
         data-hyp-id="${hyp.id}"
@@ -75,7 +80,8 @@ export function renderHypothesesView(container, snapshot, actions) {
         </div>
       </div>
     `;
-  }).join('');
+    })
+    .join('');
 
   container.innerHTML = `
     <div class="attacker-card hypotheses-card">
@@ -93,7 +99,7 @@ export function renderHypothesesView(container, snapshot, actions) {
     </div>
   `;
 
-  container.querySelectorAll('.hypothesis-row').forEach(row => {
+  container.querySelectorAll('.hypothesis-row').forEach((row) => {
     const hypId = row.dataset.hypId;
     row.addEventListener('mouseenter', () => actions.onHoverHypothesis(hypId));
     row.addEventListener('mouseleave', () => actions.onHoverHypothesis(null));

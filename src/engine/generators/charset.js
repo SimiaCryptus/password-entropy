@@ -32,7 +32,10 @@ export function evaluateCharsetGenerators(password, start, end, config) {
   const candidates = [];
 
   // Determine minimal character class pool for this specific span
-  let hasLower = false, hasUpper = false, hasDigit = false, hasSymbol = false;
+  let hasLower = false,
+    hasUpper = false,
+    hasDigit = false,
+    hasSymbol = false;
   for (let i = 0; i < len; i++) {
     const cls = getCharClass(span[i]);
     if (cls === 'lower') hasLower = true;
@@ -44,13 +47,17 @@ export function evaluateCharsetGenerators(password, start, end, config) {
   let spanPool = 0;
   let poolDesc = '';
   if (hasLower && !hasUpper && !hasDigit && !hasSymbol) {
-    spanPool = 26; poolDesc = 'a-z (26)';
+    spanPool = 26;
+    poolDesc = 'a-z (26)';
   } else if (!hasLower && hasUpper && !hasDigit && !hasSymbol) {
-    spanPool = 26; poolDesc = 'A-Z (26)';
+    spanPool = 26;
+    poolDesc = 'A-Z (26)';
   } else if (!hasLower && !hasUpper && hasDigit && !hasSymbol) {
-    spanPool = 10; poolDesc = '0-9 (10)';
+    spanPool = 10;
+    poolDesc = '0-9 (10)';
   } else if (!hasLower && !hasUpper && !hasDigit && hasSymbol) {
-    spanPool = 33; poolDesc = 'symbols (33)';
+    spanPool = 33;
+    poolDesc = 'symbols (33)';
   } else {
     if (hasLower) spanPool += 26;
     if (hasUpper) spanPool += 26;
@@ -78,9 +85,9 @@ export function evaluateCharsetGenerators(password, start, end, config) {
         title: 'Uniform Charset',
         detail: `${len} char${len > 1 ? 's' : ''} from ${poolDesc}`,
         formula: `${len} × log₂(${spanPool})`,
-        bits: uniformBits
-      }
-    ]
+        bits: uniformBits,
+      },
+    ],
   });
 
   // 2. Corpus-Weighted Charset Generator (m_freq)
@@ -107,9 +114,10 @@ export function evaluateCharsetGenerators(password, start, end, config) {
       moduleName: 'Corpus Frequency',
       baseBits: freqBits,
       totalDataBits: freqBits,
-      summary: len === 1 && end === password.length && (span === '!' || span === '@')
-        ? `Trailing "${span}"`
-        : `Corpus Freq "${span}"`,
+      summary:
+        len === 1 && end === password.length && (span === '!' || span === '@')
+          ? `Trailing "${span}"`
+          : `Corpus Freq "${span}"`,
       layers: [
         {
           type: 'base',
@@ -117,9 +125,9 @@ export function evaluateCharsetGenerators(password, start, end, config) {
           title: 'Corpus-Weighted Chars',
           detail: detailText,
           formula: `∑ -log₂ P(cᵢ)`,
-          bits: freqBits
-        }
-      ]
+          bits: freqBits,
+        },
+      ],
     });
   }
 

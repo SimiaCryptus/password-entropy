@@ -42,8 +42,8 @@ export function evaluateKeyboardGenerator(password, start, end, config) {
       title: `${walk.layout} Walk`,
       detail: `${walk.pathDesc}, len ${span.length}`,
       formula: `log₂(${walk.keyCount}) + dir + L_γ(${span.length - 2})`,
-      bits: baseBits
-    }
+      bits: baseBits,
+    },
   ];
 
   if (shiftBits > 0) {
@@ -53,7 +53,7 @@ export function evaluateKeyboardGenerator(password, start, end, config) {
       title: 'Shift Key Modifier',
       detail: `${walk.shiftChanges} Shift state toggle${walk.shiftChanges > 1 ? 's' : ''}`,
       formula: `${walk.shiftChanges} × 1.5b`,
-      bits: shiftBits
+      bits: shiftBits,
     });
   }
 
@@ -68,7 +68,7 @@ export function evaluateKeyboardGenerator(password, start, end, config) {
       baseBits,
       totalDataBits,
       summary: `${walk.layout} Walk "${span}"`,
-      layers
-    }
+      layers,
+    },
   ];
 }

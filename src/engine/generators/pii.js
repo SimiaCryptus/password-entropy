@@ -5,7 +5,11 @@
  * Supports Case, L33t, and Edit Distance (T_edit) transducers!
  */
 
-import { generateNormalizedForms, evaluateEditDistanceTransducer, computeCaseModifier } from './transducers.js';
+import {
+  generateNormalizedForms,
+  evaluateEditDistanceTransducer,
+  computeCaseModifier,
+} from './transducers.js';
 
 /**
  * Extracts structured PII tokens and priors from user context object
@@ -29,7 +33,7 @@ export function buildPiiDictionary(context = {}) {
       raw: trimmed,
       label,
       priorBits,
-      allowFuzzy
+      allowFuzzy,
     });
   }
 
@@ -43,7 +47,7 @@ export function buildPiiDictionary(context = {}) {
     const cleanUser = context.username.split('@')[0];
     addToken(cleanUser, 'Username', 2.8, true);
     // Also split username on dots/underscores/numbers
-    const parts = cleanUser.split(/[._\-0-9]+/).filter(p => p.length >= 3);
+    const parts = cleanUser.split(/[._\-0-9]+/).filter((p) => p.length >= 3);
     for (const p of parts) {
       addToken(p, 'Username Part', 3.4, false);
     }
@@ -137,9 +141,9 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
             title: `Personal Info: ${pii.label}`,
             detail: `Matches known "${pii.raw}"`,
             formula: `-log₂ P_pii("${pii.raw}")`,
-            bits: pii.priorBits
-          }
-        ]
+            bits: pii.priorBits,
+          },
+        ],
       });
       continue;
     }
@@ -157,8 +161,8 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
               title: `Personal Info: ${pii.label}`,
               detail: `Base token "${pii.value}"`,
               formula: `-log₂ P_pii`,
-              bits: pii.priorBits
-            }
+              bits: pii.priorBits,
+            },
           ];
           if (form.caseLayer) layers.push(form.caseLayer);
           if (form.l33tLayer) layers.push(form.l33tLayer);
@@ -173,7 +177,7 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
             baseBits: pii.priorBits,
             totalDataBits,
             summary: `PII: ${pii.label} ("${pii.value}")`,
-            layers
+            layers,
           });
         }
       }
@@ -202,7 +206,7 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
               title: `Personal Info: ${pii.label}`,
               detail: `Reference "${pii.raw}"`,
               formula: `-log₂ P_pii`,
-              bits: pii.priorBits
+              bits: pii.priorBits,
             },
             {
               type: 'edit',
@@ -210,9 +214,9 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
               title: `Edit Distance (d=${rawEdit.distance})`,
               detail: rawEdit.editDesc,
               formula: `L_γ(${rawEdit.distance}) + ${rawEdit.distance}·(pos + char)`,
-              bits: rawEdit.bitCost
-            }
-          ]
+              bits: rawEdit.bitCost,
+            },
+          ],
         });
       } else if (lowerSpan !== pii.value) {
         // Compare lowercase normalized
@@ -227,7 +231,7 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
               title: `Personal Info: ${pii.label}`,
               detail: `Reference "${pii.value}"`,
               formula: `-log₂ P_pii`,
-              bits: pii.priorBits
+              bits: pii.priorBits,
             },
             {
               type: 'edit',
@@ -235,8 +239,8 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
               title: `Edit Distance (d=${lowerEdit.distance})`,
               detail: lowerEdit.editDesc,
               formula: `L_γ(${lowerEdit.distance}) + pos + char`,
-              bits: lowerEdit.bitCost
-            }
+              bits: lowerEdit.bitCost,
+            },
           ];
           if (caseMod.bits > 0) {
             layers.push({
@@ -245,7 +249,7 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
               title: 'Case Modifier',
               detail: caseMod.detail,
               formula: caseMod.formula,
-              bits: caseMod.bits
+              bits: caseMod.bits,
             });
           }
 
@@ -259,7 +263,7 @@ export function evaluatePiiGenerator(password, start, end, config, piiTokens) {
             baseBits: pii.priorBits,
             totalDataBits,
             summary: `${pii.label} + Edit(d=${lowerEdit.distance})`,
-            layers
+            layers,
           });
         }
       }

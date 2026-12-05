@@ -15,9 +15,7 @@ import { formatCrackTime } from '../engine/coding.js';
 export function renderLedgerView(container, snapshot) {
   const { solution, displayedDerivation, isPreviewingAlternative } = snapshot;
 
-  const activeBits = isPreviewingAlternative
-    ? displayedDerivation.totalBits
-    : solution.honestBits;
+  const activeBits = isPreviewingAlternative ? displayedDerivation.totalBits : solution.honestBits;
 
   const modelBits = displayedDerivation.modelBits;
   const dataBits = displayedDerivation.dataBits;

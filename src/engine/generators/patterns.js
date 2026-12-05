@@ -55,9 +55,9 @@ export function evaluatePatternGenerators(password, start, end, config) {
           title: 'Char Repetition',
           detail: `"${span[0]}" repeated ${len} times`,
           formula: `Cost("${span[0]}") + L_γ(${len})`,
-          bits: totalBits
-        }
-      ]
+          bits: totalBits,
+        },
+      ],
     });
   }
 
@@ -92,9 +92,9 @@ export function evaluatePatternGenerators(password, start, end, config) {
               title: 'Token Repetition',
               detail: `"${unit}" repeated ${count}×`,
               formula: `Cost("${unit}") + L_γ(${count})`,
-              bits: totalBits
-            }
-          ]
+              bits: totalBits,
+            },
+          ],
         });
         break;
       }
@@ -126,9 +126,9 @@ export function evaluatePatternGenerators(password, start, end, config) {
             title: 'Calendar Year Prior',
             detail: isRecent ? `Recent year (${span})` : `Birth/calendar year (${span})`,
             formula: `-log₂ P_year(${span})`,
-            bits: yearBits
-          }
-        ]
+            bits: yearBits,
+          },
+        ],
       });
     }
   }
@@ -148,8 +148,9 @@ export function evaluatePatternGenerators(password, start, end, config) {
     if (isSeq) {
       // Common start points ('1', '0', 'a', '9') cost fewer bits than arbitrary start points
       const first = lower[0];
-      const startCost = (first === '1' || first === 'a' || first === '0' || first === '9') ? 1.8 : 4.2;
-      const stepCost = step === 1 ? 0.6 : (step === -1 ? 1.4 : 2.4);
+      const startCost =
+        first === '1' || first === 'a' || first === '0' || first === '9' ? 1.8 : 4.2;
+      const stepCost = step === 1 ? 0.6 : step === -1 ? 1.4 : 2.4;
       const lenCost = eliasGammaCost(len - 2);
       const baseBits = startCost + stepCost + lenCost;
 
@@ -169,8 +170,8 @@ export function evaluatePatternGenerators(password, start, end, config) {
           title: 'Sequence Generator',
           detail: `${dirDesc} sequence, len ${len}`,
           formula: `start + step + L_γ(${len - 2})`,
-          bits: baseBits
-        }
+          bits: baseBits,
+        },
       ];
 
       if (caseBits > 0) {
@@ -180,7 +181,7 @@ export function evaluatePatternGenerators(password, start, end, config) {
           title: 'Case Modifier',
           detail: 'Uppercase sequence modifier',
           formula: '1.8b',
-          bits: caseBits
+          bits: caseBits,
         });
       }
 
@@ -194,7 +195,7 @@ export function evaluatePatternGenerators(password, start, end, config) {
         baseBits,
         totalDataBits,
         summary: `Sequence "${span}"`,
-        layers
+        layers,
       });
     }
   }

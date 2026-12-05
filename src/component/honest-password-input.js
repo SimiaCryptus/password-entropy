@@ -413,12 +413,16 @@ export class HonestPasswordInput extends HTMLElement {
 
     // Render mini segmentation pills
     if (this.getAttribute('show-ribbon') !== 'false') {
-      miniRibbon.innerHTML = sol.optimal.segments.map(seg => `
+      miniRibbon.innerHTML = sol.optimal.segments
+        .map(
+          (seg) => `
         <span class="hpi-pill" data-cat="${seg.category}" title="${seg.summary}">
           <span>${this._escapeHtml(seg.token)}</span>
           <span class="hpi-pill-bits">${seg.totalSegmentBits.toFixed(1)}b</span>
         </span>
-      `).join('');
+      `
+        )
+        .join('');
     } else {
       miniRibbon.innerHTML = '';
     }
@@ -433,19 +437,21 @@ export class HonestPasswordInput extends HTMLElement {
       tipBox.style.display = 'none';
     }
 
-    this.dispatchEvent(new CustomEvent('entropy-change', {
-      bubbles: true,
-      composed: true,
-      detail: {
-        value: this._value,
-        honestBits: sol.honestBits,
-        naiveBits: sol.naiveBits,
-        taxBits: sol.taxBits,
-        derivation: sol.optimal,
-        recommendation: suggestions[0] || null,
-        isStrong: sol.honestBits >= minBits
-      }
-    }));
+    this.dispatchEvent(
+      new CustomEvent('entropy-change', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          value: this._value,
+          honestBits: sol.honestBits,
+          naiveBits: sol.naiveBits,
+          taxBits: sol.taxBits,
+          derivation: sol.optimal,
+          recommendation: suggestions[0] || null,
+          isStrong: sol.honestBits >= minBits,
+        },
+      })
+    );
   }
 
   _escapeHtml(str) {

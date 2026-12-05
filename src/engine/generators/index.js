@@ -15,7 +15,7 @@ export const DEFAULT_ATTACKER_CONFIG = {
   useL33t: true,
   usePatterns: true,
   usePii: true,
-  useCharFreq: true
+  useCharFreq: true,
 };
 
 /**

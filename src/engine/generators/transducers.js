@@ -44,7 +44,7 @@ export function computeCaseModifier(token) {
       bits: 1.5,
       type: 'title',
       detail: `Title Case ("${token[0]}")`,
-      formula: '-log₂ P(TitleCase)'
+      formula: '-log₂ P(TitleCase)',
     };
   }
 
@@ -53,7 +53,7 @@ export function computeCaseModifier(token) {
       bits: 1.8,
       type: 'allcaps',
       detail: 'ALL CAPS modifier',
-      formula: '-log₂ P(ALLCAPS)'
+      formula: '-log₂ P(ALLCAPS)',
     };
   }
 
@@ -62,7 +62,7 @@ export function computeCaseModifier(token) {
       bits: 2.5,
       type: 'endcap',
       detail: 'Final letter capitalized',
-      formula: '-log₂ P(EndCap)'
+      formula: '-log₂ P(EndCap)',
     };
   }
 
@@ -72,7 +72,7 @@ export function computeCaseModifier(token) {
     bits: maskBits,
     type: 'mixed',
     detail: `Mixed Case (${upperCount}/${letterCount} upper)`,
-    formula: `log₂ C(${letterCount},${upperCount}) + L_γ(${upperCount})`
+    formula: `log₂ C(${letterCount},${upperCount}) + L_γ(${upperCount})`,
   };
 }
 
@@ -85,14 +85,17 @@ export function computeCaseModifier(token) {
 export function generateNormalizedForms(token, allowL33t = true) {
   const results = [];
   const caseMod = computeCaseModifier(token);
-  const caseLayer = caseMod.bits > 0 ? {
-    type: 'case',
-    module: 'T_case',
-    title: 'Case Modifier',
-    detail: caseMod.detail,
-    formula: caseMod.formula,
-    bits: caseMod.bits
-  } : null;
+  const caseLayer =
+    caseMod.bits > 0
+      ? {
+          type: 'case',
+          module: 'T_case',
+          title: 'Case Modifier',
+          detail: caseMod.detail,
+          formula: caseMod.formula,
+          bits: caseMod.bits,
+        }
+      : null;
 
   const lower = token.toLowerCase();
 
@@ -102,7 +105,7 @@ export function generateNormalizedForms(token, allowL33t = true) {
       plainWord: lower,
       caseLayer,
       l33tLayer: null,
-      transducerBits: caseMod.bits
+      transducerBits: caseMod.bits,
     });
   }
 
@@ -111,21 +114,21 @@ export function generateNormalizedForms(token, allowL33t = true) {
     const l33tExpansions = expandInverseL33t(token);
     for (const exp of l33tExpansions) {
       if (!/^[a-z]+$/.test(exp.plain)) continue;
-      const subDesc = exp.subs.map(s => s.label).join(', ');
+      const subDesc = exp.subs.map((s) => s.label).join(', ');
       const l33tLayer = {
         type: 'l33t',
         module: 'T_sub',
         title: 'L33t Transducer',
         detail: subDesc,
         formula: `∑ -log₂ P(s'ⱼ | sⱼ)`,
-        bits: exp.bitCost
+        bits: exp.bitCost,
       };
 
       results.push({
         plainWord: exp.plain,
         caseLayer,
         l33tLayer,
-        transducerBits: caseMod.bits + exp.bitCost
+        transducerBits: caseMod.bits + exp.bitCost,
       });
     }
   }
@@ -159,8 +162,8 @@ export function evaluateEditDistanceTransducer(source, target, maxDist = 2) {
     for (let j = 1; j <= n; j++) {
       const cost = source[i - 1] === target[j - 1] ? 0 : 1;
       let val = Math.min(
-        dp[i - 1][j] + 1,      // deletion
-        dp[i][j - 1] + 1,      // insertion
+        dp[i - 1][j] + 1, // deletion
+        dp[i][j - 1] + 1, // insertion
         dp[i - 1][j - 1] + cost // substitution
       );
       if (i > 1 && j > 1 && source[i - 1] === target[j - 2] && source[i - 2] === target[j - 1]) {
@@ -189,19 +192,28 @@ export function evaluateEditDistanceTransducer(source, target, maxDist = 2) {
     diffs.push(`-${m - n} char deletion`);
   }
 
-  const editDesc = diffs.length > 0 ? diffs.slice(0, 2).join(', ') : `${d} char edit${d > 1 ? 's' : ''}`;
+  const editDesc =
+    diffs.length > 0 ? diffs.slice(0, 2).join(', ') : `${d} char edit${d > 1 ? 's' : ''}`;
 
   // Mathematical cost from idea.md Section 2.3.F:
   // Cost(s' | s) = L_N(d) + d * (log2(|s|) + log2(|Sigma|))
   // For predictable incremental edits (e.g., 2024 -> 2025), the alphabet of the changed digit is small (~10)
-  const isDigitBump = m === n && d === 1 && /\d/.test(target) && (() => {
-    for (let i = 0; i < m; i++) {
-      if (source[i] !== target[i]) {
-        return /\d/.test(source[i]) && /\d/.test(target[i]) && Math.abs(Number(target[i]) - Number(source[i])) === 1;
+  const isDigitBump =
+    m === n &&
+    d === 1 &&
+    /\d/.test(target) &&
+    (() => {
+      for (let i = 0; i < m; i++) {
+        if (source[i] !== target[i]) {
+          return (
+            /\d/.test(source[i]) &&
+            /\d/.test(target[i]) &&
+            Math.abs(Number(target[i]) - Number(source[i])) === 1
+          );
+        }
       }
-    }
-    return false;
-  })();
+      return false;
+    })();
 
   const posBits = Math.log2(Math.max(2, m));
   const charBits = isDigitBump ? 1.5 : 4.7; // Incremental digit bump vs general char substitution
@@ -210,6 +222,6 @@ export function evaluateEditDistanceTransducer(source, target, maxDist = 2) {
   return {
     distance: d,
     editDesc: isDigitBump ? `Incremented digit (${editDesc})` : editDesc,
-    bitCost
+    bitCost,
   };
 }

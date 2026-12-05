@@ -30,8 +30,8 @@ export function computeNaiveEntropy(password) {
         totalBits: 0,
         modelBits: 0,
         dataBits: 0,
-        segments: []
-      }
+        segments: [],
+      },
     };
   }
 
@@ -68,11 +68,11 @@ export function computeNaiveEntropy(password) {
             title: 'Naive Uniform Pool',
             detail: `${password.length} chars × log₂(${poolSize}) [${classes.join(' + ')}]`,
             formula: `${password.length} × ${bitsPerChar.toFixed(2)}b`,
-            bits
-          }
-        ]
-      }
-    ]
+            bits,
+          },
+        ],
+      },
+    ],
   };
 
   return {
@@ -80,6 +80,6 @@ export function computeNaiveEntropy(password) {
     poolSize,
     classes,
     bitsPerChar,
-    derivation
+    derivation,
   };
 }
