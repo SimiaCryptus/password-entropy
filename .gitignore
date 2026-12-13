@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+reports/
+.tts-cache/
+test-results/
+playwright-report/
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+.env
+*.log

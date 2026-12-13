@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Honest Password Entropy Emblem">
+  <defs>
+    <linearGradient id="pe-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="pe-shackle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58a6ff" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="pe-bar-honest" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded shield container -->
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="url(#pe-bg)" stroke="#38bdf8" stroke-width="10" stroke-opacity="0.65" />
+
+  <!-- Subtle MDL lattice graph background -->
+  <g stroke="#58a6ff" stroke-opacity="0.22" stroke-width="4" fill="none">
+    <path d="M96 144 L176 112 L256 144 L336 112 L416 144" />
+    <path d="M96 376 L176 408 L256 376 L336 408 L416 376" />
+  </g>
+
+  <!-- Padlock shackle -->
+  <path
+    d="M176 226 V164 C176 118 212 84 256 84 C300 84 336 118 336 164 V226"
+    fill="none"
+    stroke="url(#pe-shackle)"
+    stroke-width="28"
+    stroke-linecap="round"
+  />
+
+  <!-- Padlock body -->
+  <rect x="122" y="216" width="268" height="204" rx="34" fill="#0a0d14" stroke="#58a6ff" stroke-width="10" />
+
+  <!-- Naive ghost entropy bar (dashed) -->
+  <rect x="158" y="254" width="196" height="24" rx="12" fill="#334155" fill-opacity="0.55" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 7" />
+
+  <!-- Honest MDL entropy bar (solid) -->
+  <rect x="158" y="254" width="116" height="24" rx="12" fill="url(#pe-bar-honest)" />
+
+  <!-- Segmented MDL parse blocks -->
+  <rect x="158" y="302" width="68" height="36" rx="10" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="5" />
+  <rect x="236" y="302" width="52" height="36" rx="10" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="5" />
+  <rect x="298" y="302" width="56" height="36" rx="10" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="5" />
+
+  <!-- Keyhole / node connector dots -->
+  <circle cx="192" cy="368" r="10" fill="#38bdf8" />
+  <circle cx="262" cy="368" r="10" fill="#f59e0b" />
+  <circle cx="326" cy="368" r="10" fill="#10b981" />
+  <line x1="202" y1="368" x2="252" y2="368" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
+  <line x1="272" y1="368" x2="316" y2="368" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
+</svg>

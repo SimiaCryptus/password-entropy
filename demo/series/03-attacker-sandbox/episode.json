@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-attacker-sandbox",
+  "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:20.479Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 2,
+    "sectionsFailed": 0,
+    "screenshots": 2
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
+      "status": "running",
+      "entries": []
+    },
+    {
+      "title": "PII Edit-Distance Rotation Collapse",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "PII edit-distance collapse",
+          "imageRelPath": "screenshots/01-01-pii-rotation.png",
+          "alt": "PII edit-distance collapse"
+        }
+      ]
+    },
+    {
+      "title": "Toggle Keyboard Walk Knowledge",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Entropy jump when blinding keyboard model",
+          "imageRelPath": "screenshots/02-02-blind-attacker.png",
+          "alt": "Entropy jump when blinding keyboard model"
+        }
+      ]
+    }
+  ]
+}

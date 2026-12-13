@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-naive-vs-honest",
+  "title": "Naive Entropy vs. Honest MDL Entropy",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:15.971Z",
+  "clockOriginEpochMs": 1797201673459,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 2512
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 2512,
+      "durationMs": 2512,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Naive Entropy vs. Honest MDL Entropy",
+        "status": "running",
+        "startMs": 0,
+        "endMs": 0,
+        "durationMs": 0
+      },
+      {
+        "title": "Inspect P@ssw0rd123! Predictability Tax",
+        "status": "passed",
+        "startMs": 874,
+        "endMs": 1323,
+        "durationMs": 449
+      },
+      {
+        "title": "Generate High-MDL Passphrase",
+        "status": "passed",
+        "startMs": 1323,
+        "endMs": 2054,
+        "durationMs": 731
+      },
+      {
+        "title": "Type Custom Random Password",
+        "status": "passed",
+        "startMs": 2054,
+        "endMs": 2490,
+        "durationMs": 436
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "01-naive-vs-honest-ledger",
+      "startMs": 947,
+      "endMs": 1323,
+      "data": {
+        "slug": "01-naive-vs-honest-ledger",
+        "narrative": "Dual Naive vs Honest MDL ledger",
+        "imageRelPath": "screenshots/01-01-naive-vs-honest-ledger.png",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 376
+    },
+    {
+      "kind": "click",
+      "label": "labRandomPassBtn",
+      "startMs": 1323,
+      "endMs": 1523,
+      "point": {
+        "x": 1247.8,
+        "y": 535.3,
+        "normX": 0.8666,
+        "normY": 0.5353
+      },
+      "box": {
+        "x": 1168.7,
+        "y": 518.8,
+        "width": 158.3,
+        "height": 33,
+        "normX": 0.8116,
+        "normY": 0.5188,
+        "normWidth": 0.11,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "id": "labRandomPassBtn",
+        "className": "lab-btn accent-btn",
+        "text": "Generate Passphrase"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 2,
+      "durationMs": 200
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-diceware-passphrase",
+      "startMs": 1534,
+      "endMs": 2054,
+      "data": {
+        "slug": "02-diceware-passphrase",
+        "narrative": "Generated 4-word diceware passphrase",
+        "imageRelPath": "screenshots/02-02-diceware-passphrase.png",
+        "index": 2
+      },
+      "id": 3,
+      "durationMs": 520
+    },
+    {
+      "kind": "type",
+      "label": "labPasswordInput",
+      "startMs": 2080,
+      "endMs": 2146,
+      "point": {
+        "x": 608.6,
+        "y": 535.3,
+        "normX": 0.4226,
+        "normY": 0.5353
+      },
+      "box": {
+        "x": 119,
+        "y": 520.8,
+        "width": 979.2,
+        "height": 29,
+        "normX": 0.0826,
+        "normY": 0.5208,
+        "normWidth": 0.68,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "input",
+        "id": "labPasswordInput",
+        "className": "lab-password-input"
+      },
+      "data": {
+        "text": "xK9#mP2$vLq7"
+      },
+      "id": 4,
+      "durationMs": 66
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-custom-random",
+      "startMs": 2155,
+      "endMs": 2490,
+      "data": {
+        "slug": "03-custom-random",
+        "narrative": "High-MDL random password evaluation",
+        "imageRelPath": "screenshots/03-03-custom-random.png",
+        "index": 3
+      },
+      "id": 5,
+      "durationMs": 335
+    }
+  ]
+}

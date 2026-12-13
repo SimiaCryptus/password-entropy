@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-segmentation-ribbon",
+  "title": "Multi-Layer Parse Tree & Competing Hypotheses",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:18.300Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 2,
+    "sectionsFailed": 0,
+    "screenshots": 2
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Multi-Layer Parse Tree & Competing Hypotheses",
+      "status": "running",
+      "entries": []
+    },
+    {
+      "title": "Load XKCD Tr0ub4dor&3 Preset",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Stacked transducer layers for Tr0ub4dor&3",
+          "imageRelPath": "screenshots/01-01-stacked-ribbon.png",
+          "alt": "Stacked transducer layers for Tr0ub4dor&3"
+        }
+      ]
+    },
+    {
+      "title": "Compare Competing Hypotheses",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Pinned alternative hypothesis on ribbon",
+          "imageRelPath": "screenshots/02-02-pinned-hypothesis.png",
+          "alt": "Pinned alternative hypothesis on ribbon"
+        }
+      ]
+    }
+  ]
+}

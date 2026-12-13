@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:25.319Z",
+  "episodes": [
+    {
+      "slug": "01-naive-vs-honest",
+      "title": "Naive Entropy vs. Honest MDL Entropy",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-segmentation-ribbon",
+      "title": "Multi-Layer Parse Tree & Competing Hypotheses",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-attacker-sandbox",
+      "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-counterfactual-advisor",
+      "title": "Counterfactual Parse-Tree Advisor",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "05-embeddable-component",
+      "title": "Embeddable Web Component, Themes & About Diagnostics",
+      "hasVideo": false,
+      "hasSrt": false,
+      "hasVtt": false,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

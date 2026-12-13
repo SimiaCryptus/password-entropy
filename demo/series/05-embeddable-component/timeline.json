@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-embeddable-component",
+  "title": "Embeddable Web Component, Themes & About Diagnostics",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:25.129Z",
+  "clockOriginEpochMs": 1797201682460,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 2669
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 2669,
+      "durationMs": 2669,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Embeddable Web Component, Themes & About Diagnostics",
+        "status": "running",
+        "startMs": 0,
+        "endMs": 0,
+        "durationMs": 0
+      },
+      {
+        "title": "Component Playground & Theme Switcher",
+        "status": "passed",
+        "startMs": 777,
+        "endMs": 1774,
+        "durationMs": 997
+      },
+      {
+        "title": "Standalone Third-Party Host Embed Demo",
+        "status": "passed",
+        "startMs": 1774,
+        "endMs": 2655,
+        "durationMs": 881
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "<honest-password-input>",
+      "startMs": 777,
+      "endMs": 896,
+      "point": {
+        "x": 615.2,
+        "y": 31,
+        "normX": 0.4272,
+        "normY": 0.031
+      },
+      "box": {
+        "x": 517.4,
+        "y": 15,
+        "width": 195.6,
+        "height": 32,
+        "normX": 0.3593,
+        "normY": 0.015,
+        "normWidth": 0.1359,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "mode-tab-btn",
+        "text": "<honest-password-input>"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 119
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-component-playground",
+      "startMs": 936,
+      "endMs": 1180,
+      "data": {
+        "slug": "01-component-playground",
+        "narrative": "Drop-in Web Component & live payload",
+        "imageRelPath": "screenshots/01-01-component-playground.png",
+        "index": 1
+      },
+      "id": 2,
+      "durationMs": 244
+    },
+    {
+      "kind": "select",
+      "label": "themeSelect",
+      "startMs": 1180,
+      "endMs": 1218,
+      "point": {
+        "x": 1018.5,
+        "y": 31,
+        "normX": 0.7073,
+        "normY": 0.031
+      },
+      "box": {
+        "x": 942.5,
+        "y": 16.5,
+        "width": 152,
+        "height": 29,
+        "normX": 0.6545,
+        "normY": 0.0165,
+        "normWidth": 0.1056,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "id": "themeSelect",
+        "className": "topbar-select",
+        "ariaLabel": "Color Theme",
+        "text": "System Theme Midnight (Dark) Synthwave Cyber Amber Nordic Fjord Emerald Pine Cri"
+      },
+      "data": {
+        "value": "light"
+      },
+      "id": 3,
+      "durationMs": 38
+    },
+    {
+      "kind": "click",
+      "label": "openAboutBtn",
+      "startMs": 1218,
+      "endMs": 1307,
+      "point": {
+        "x": 1385.2,
+        "y": 31,
+        "normX": 0.9619,
+        "normY": 0.031
+      },
+      "box": {
+        "x": 1350.4,
+        "y": 17.5,
+        "width": 69.6,
+        "height": 27,
+        "normX": 0.9378,
+        "normY": 0.0175,
+        "normWidth": 0.0484,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "id": "openAboutBtn",
+        "className": "topbar-btn",
+        "ariaLabel": "About and Diagnostics",
+        "text": "? About"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 89
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-light-theme-about",
+      "startMs": 1328,
+      "endMs": 1589,
+      "data": {
+        "slug": "02-light-theme-about",
+        "narrative": "Daylight ThemeCAD theme and About modal",
+        "imageRelPath": "screenshots/02-02-light-theme-about.png",
+        "index": 2
+      },
+      "id": 5,
+      "durationMs": 261
+    },
+    {
+      "kind": "click",
+      "label": "closeAboutBtn",
+      "startMs": 1589,
+      "endMs": 1774,
+      "point": {
+        "x": 961.4,
+        "y": 268.5,
+        "normX": 0.6676,
+        "normY": 0.2685
+      },
+      "box": {
+        "x": 945.8,
+        "y": 256,
+        "width": 31.2,
+        "height": 25,
+        "normX": 0.6568,
+        "normY": 0.256,
+        "normWidth": 0.0216,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "button",
+        "id": "closeAboutBtn",
+        "className": "about-close-btn",
+        "ariaLabel": "Close About dialog",
+        "text": "✕"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 6,
+      "durationMs": 185
+    },
+    {
+      "kind": "click",
+      "label": "toggleHostThemeBtn",
+      "startMs": 2502,
+      "endMs": 2562,
+      "point": {
+        "x": 342.8,
+        "y": 148.5,
+        "normX": 0.238,
+        "normY": 0.1485
+      },
+      "box": {
+        "x": 240,
+        "y": 133,
+        "width": 205.5,
+        "height": 31,
+        "normX": 0.1667,
+        "normY": 0.133,
+        "normWidth": 0.1427,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "id": "toggleHostThemeBtn",
+        "className": "host-btn",
+        "text": "Switch to Light Host Theme"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 7,
+      "durationMs": 60
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-host-embed-demo",
+      "startMs": 2566,
+      "endMs": 2654,
+      "data": {
+        "slug": "03-host-embed-demo",
+        "narrative": "Standalone third-party host embedding demo",
+        "imageRelPath": "screenshots/03-03-host-embed-demo.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 88
+    }
+  ]
+}

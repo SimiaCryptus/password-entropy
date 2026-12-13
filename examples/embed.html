@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honest Password Entropy — Live Embedding Demo</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      body.light-host {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+
+      .host-wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+
+      .host-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .host-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 20px;
+      }
+
+      .host-card {
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .host-status {
+        margin-top: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.84rem;
+      }
+
+      .host-btn {
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="host-wrap">
+      <div class="host-header">
+        <div>
+          <h1 style="margin: 0">Third-Party Host Embedding Demo</h1>
+          <p style="margin: 6px 0 0; opacity: 0.8">
+            Two isolated <code>&lt;honest-password-input&gt;</code> instances on one plain HTML page
+            with independent PII contexts, live event listeners, and host theme sync.
+          </p>
+        </div>
+        <button type="button" id="toggleHostThemeBtn" class="host-btn">
+          Switch to Light Host Theme
+        </button>
+      </div>
+
+      <div class="host-grid">
+        <div class="host-card">
+          <h2 style="margin-top: 0; font-size: 1rem">Instance 1: Consumer Signup (50-bit gate)</h2>
+          <honest-password-input
+            id="consumerInput"
+            label="Personal Account Password"
+            value="P@ssw0rd123!"
+            min-bits="50"
+          ></honest-password-input>
+          <div class="host-status" id="consumerStatus">Waiting for input...</div>
+        </div>
+
+        <div class="host-card">
+          <h2 style="margin-top: 0; font-size: 1rem">
+            Instance 2: Imperative mount() (64-bit gate)
+          </h2>
+          <div id="imperativeMount"></div>
+          <div class="host-status" id="enterpriseStatus">Waiting for input...</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { defineHonestPasswordInput, mount } from '../src/embed/index.ts';
+
+      defineHonestPasswordInput();
+
+      const consumerEl = document.getElementById('consumerInput');
+      const consumerStatus = document.getElementById('consumerStatus');
+      consumerEl.addEventListener('entropy-change', (e) => {
+        const d = e.detail;
+        consumerStatus.textContent = `Honest: ${d.honestBits.toFixed(1)}b | Tax: -${d.taxBits.toFixed(1)}b | Strong (>=50b): ${d.isStrong}`;
+      });
+      consumerEl.context = {
+        name: 'Alex Morgan',
+        username: 'amorgan',
+        birthdate: '1994-05-14',
+      };
+
+      const enterpriseStatus = document.getElementById('enterpriseStatus');
+      const mounted = mount(document.getElementById('imperativeMount'), {
+        label: 'Enterprise Admin Password',
+        value: 'Summer2025!',
+        minBits: 64,
+        context: { previousPassword: 'Summer2024!' },
+        onChange: (d) => {
+          enterpriseStatus.textContent = `Honest: ${d.honestBits.toFixed(1)}b | Tax: -${d.taxBits.toFixed(1)}b | Strong (>=64b): ${d.isStrong}`;
+        },
+      });
+
+      let light = false;
+      const themeBtn = document.getElementById('toggleHostThemeBtn');
+      themeBtn.addEventListener('click', () => {
+        light = !light;
+        document.body.classList.toggle('light-host', light);
+        const themeVal = light ? 'light' : 'dark';
+        consumerEl.setAttribute('theme', themeVal);
+        mounted.update({ theme: themeVal });
+        themeBtn.textContent = light ? 'Switch to Dark Host Theme' : 'Switch to Light Host Theme';
+      });
+    </script>
+  </body>
+</html>

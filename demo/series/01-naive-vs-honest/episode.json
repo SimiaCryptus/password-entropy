@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-naive-vs-honest",
+  "title": "Naive Entropy vs. Honest MDL Entropy",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:15.972Z",
+  "stats": {
+    "sectionsTotal": 4,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Naive Entropy vs. Honest MDL Entropy",
+      "status": "running",
+      "entries": []
+    },
+    {
+      "title": "Inspect P@ssw0rd123! Predictability Tax",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Dual Naive vs Honest MDL ledger",
+          "imageRelPath": "screenshots/01-01-naive-vs-honest-ledger.png",
+          "alt": "Dual Naive vs Honest MDL ledger"
+        }
+      ]
+    },
+    {
+      "title": "Generate High-MDL Passphrase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Generated 4-word diceware passphrase",
+          "imageRelPath": "screenshots/02-02-diceware-passphrase.png",
+          "alt": "Generated 4-word diceware passphrase"
+        }
+      ]
+    },
+    {
+      "title": "Type Custom Random Password",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "High-MDL random password evaluation",
+          "imageRelPath": "screenshots/03-03-custom-random.png",
+          "alt": "High-MDL random password evaluation"
+        }
+      ]
+    }
+  ]
+}

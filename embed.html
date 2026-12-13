@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honest Password Entropy — Embed</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 12px;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <honest-password-input
+      id="embedPasswordInput"
+      label="Password (MDL Audited)"
+      min-bits="50"
+    ></honest-password-input>
+    <script type="module" src="./src/embed/iframe-bridge.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-attacker-sandbox",
+  "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:20.478Z",
+  "clockOriginEpochMs": 1797201678384,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 2094
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 2094,
+      "durationMs": 2094,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
+        "status": "running",
+        "startMs": 0,
+        "endMs": 0,
+        "durationMs": 0
+      },
+      {
+        "title": "PII Edit-Distance Rotation Collapse",
+        "status": "passed",
+        "startMs": 788,
+        "endMs": 1321,
+        "durationMs": 533
+      },
+      {
+        "title": "Toggle Keyboard Walk Knowledge",
+        "status": "passed",
+        "startMs": 1321,
+        "endMs": 2081,
+        "durationMs": 760
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "PII EDIT DISTANCE Summer2024! → Summer2025!",
+      "startMs": 788,
+      "endMs": 961,
+      "point": {
+        "x": 267.1,
+        "y": 376,
+        "normX": 0.1855,
+        "normY": 0.376
+      },
+      "box": {
+        "x": 97,
+        "y": 361,
+        "width": 340.2,
+        "height": 30,
+        "normX": 0.0674,
+        "normY": 0.361,
+        "normWidth": 0.2363,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "preset-chip",
+        "text": "PII EDIT DISTANCE Summer2024! → Summer2025!"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 173
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-pii-rotation",
+      "startMs": 982,
+      "endMs": 1321,
+      "data": {
+        "slug": "01-pii-rotation",
+        "narrative": "PII edit-distance collapse",
+        "imageRelPath": "screenshots/01-01-pii-rotation.png",
+        "index": 1
+      },
+      "id": 2,
+      "durationMs": 339
+    },
+    {
+      "kind": "click",
+      "label": "2D KEYBOARD WALK 1qaz2wsx3edc",
+      "startMs": 1321,
+      "endMs": 1429,
+      "point": {
+        "x": 905.3,
+        "y": 338,
+        "normX": 0.6287,
+        "normY": 0.338
+      },
+      "box": {
+        "x": 778.8,
+        "y": 323,
+        "width": 252.9,
+        "height": 30,
+        "normX": 0.5409,
+        "normY": 0.323,
+        "normWidth": 0.1756,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "className": "preset-chip",
+        "text": "2D KEYBOARD WALK 1qaz2wsx3edc"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 108
+    },
+    {
+      "kind": "click",
+      "label": "Knows Spatial Keyboard Layouts (QWERTY / Dvorak) m_walk Models physical keyboard",
+      "startMs": 1469,
+      "endMs": 1615,
+      "point": {
+        "x": 427,
+        "y": 518.7,
+        "normX": 0.2966,
+        "normY": 0.5187
+      },
+      "box": {
+        "x": 101,
+        "y": 478.6,
+        "width": 652.1,
+        "height": 80.2,
+        "normX": 0.0701,
+        "normY": 0.4786,
+        "normWidth": 0.4528,
+        "normHeight": 0.0802
+      },
+      "target": {
+        "tag": "label",
+        "className": "attacker-toggle-row",
+        "text": "Knows Spatial Keyboard Layouts (QWERTY / Dvorak) m_walk Models physical keyboard"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 146
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-blind-attacker",
+      "startMs": 1623,
+      "endMs": 2081,
+      "data": {
+        "slug": "02-blind-attacker",
+        "narrative": "Entropy jump when blinding keyboard model",
+        "imageRelPath": "screenshots/02-02-blind-attacker.png",
+        "index": 2
+      },
+      "id": 5,
+      "durationMs": 458
+    }
+  ]
+}

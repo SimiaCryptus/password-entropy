@@ -1,96 +1,74 @@
-# Honest Password Entropy: How an Attacker Actually Sees Your Password
+# Honest Password Entropy
 
-## Brief Background: The Flaw in Traditional Password Meters
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
+[![Live App](https://img.shields.io/badge/Live%20App-pw.cognotik.com-10b981)](https://pw.cognotik.com/)
 
-For decades, we have been taught to create passwords using arbitrary complexity rules: _at least eight characters, one uppercase letter, one number, and one symbol_. Traditional password strength meters judge these passwords in one of two deeply flawed ways:
+**Honest Password Entropy** evaluates password strength as a Minimum Description Length (MDL) compression problem—$H^*(S) = \min_\pi \big(L(\pi) + L(S \mid \pi)\big)$—using a $K$-best Viterbi DAG lattice solver over lexical, spatial keyboard, sequence, repetition, personal-context (PII), and mutation transducer models. It ships as both a standalone offline-capable **Progressive Web App (PWA)** and a zero-dependency **embeddable TypeScript library + `<honest-password-input>` Web Component**.
 
-1. **The Naive Math Approach (Shannon Entropy):** Many meters calculate strength by simply looking at the length of your password and the pool of character types you used. If you type `P@ssw0rd123!`, a naive calculator sees uppercase letters, lowercase letters, numbers, and symbols, and assumes you pulled 12 characters completely at random out of a bag of 95 possible symbols. It awards the password ~78 bits of entropy—declaring it virtually uncrackable.
-2. **The Guesswork Approach (Ad-Hoc Penalties):** Other meters realize `P@ssw0rd123!` is weak, so they subtract arbitrary points for dictionary words or common substitutions. While closer to reality, these rules are patchwork heuristics rather than rigorous math.
+## Quickstart
 
-In reality, human beings are terrible at being random. Meanwhile, modern attackers do not guess passwords character by character at random; they use sophisticated models of human behavior, language, and even the physical shape of your keyboard.
+Requires **Node.js >= 22**.
 
----
+```bash
+npm install
+npm run dev          # Start local Vite dev server
+npm run check        # Run full quality gate (format, lint, typecheck, coverage, build, theme)
+npm run build        # Build PWA (dist/), library (dist/lib/), and service worker (dist/sw.js)
+npm run test         # Run Vitest unit & property-based tests
+```
 
-## The Theory: Password Strength as Compression
+## Library Usage
 
-**Honest Password Entropy** replaces guesswork with a rigorous concept from information theory called **Minimum Description Length (MDL)**, combined with a foundational rule of cryptography known as **Kerckhoffs’s Principle** (which states that you must always assume the adversary knows the system and methods you are using).
+### Core MDL Engine (Zero DOM)
 
-Instead of asking, _"How many random combinations could make this password?"_, this project asks:
+```ts
+import { solvePasswordMDL, computeCounterfactuals } from '@cognotik/password-entropy/core';
 
-> **"What is the shortest set of instructions (in bits) required to describe this password to a smart attacker?"**
+const result = solvePasswordMDL('P@ssw0rd123!', {}, { name: 'Alex Morgan' });
+console.log(result.honestBits, result.naiveBits, result.taxBits);
 
-If a password can be described using a very short recipe, it has **low entropy** (it is easy to guess). If the shortest way to describe a password is simply to spell it out letter by letter, it has **high entropy** (it is genuinely random).
+const edits = computeCounterfactuals('P@ssw0rd123!', {}, {}, result);
+```
 
-### The Attacker’s Toolkit (Generator Modules)
+### Embeddable Web Component & Imperative `mount()`
 
-We assume the attacker has a library of "generators" that model how humans actually think and type:
+```html
+<script type="module" src="./dist/lib/index.mjs"></script>
+<honest-password-input
+  label="Create Account Password"
+  min-bits="50"
+  context='{"name":"Alex Morgan","username":"amorgan"}'
+></honest-password-input>
+```
 
-- **Dictionaries & Word Frequencies:** Choosing a word from the English language—especially a common one like `dragon` or `shadow`—takes far fewer bits of information than typing random letters.
-- **Keyboard Geometry:** Sliding a finger down a keyboard to type `qwerty` or `1qaz2wsx` isn't eight random characters; it is simply _a starting key, a direction, and a length_.
-- **Sequences & Repetitions:** Patterns like `1234`, `abcd`, or `aaaa` require almost no information to describe.
-- **Personal Context:** Names, birth years, usernames, or slight variations of a previous password (e.g., changing `Summer2024!` to `Summer2025!`) cost an attacker almost nothing to guess if they know who you are.
-- **Mutations (Transducers):** Humans often take a simple word and disguise it—capitalizing the first letter or swapping `a` for `@` and `o` for `0` (L33tspeak). Our model treats these as thin layers on top of a base word rather than truly random symbols.
+```ts
+import { mount } from '@cognotik/password-entropy';
 
-### The Equation of "Honest Entropy"
+const handle = mount(document.getElementById('mount')!, {
+  minBits: 64,
+  theme: 'dark',
+  onChange: (detail) => console.info(detail.honestBits, detail.isStrong),
+});
+```
 
-When you type a password, the system searches through every possible combination of these generators to find the most compact recipe that builds your password.
+## Architecture Overview
 
-$$\text{Honest Entropy} = \text{Model Cost (the recipe)} + \text{Data Cost (the ingredients)}$$
+- `src/core/`: Pure, DOM-free MDL lattice solver, 6 generator families, Markov transitions, counterfactual gradient advisor, and Zipf-ranked dictionary (`tsconfig.core.json`).
+- `src/embed/`: Shadow DOM `<honest-password-input>` custom element, idempotent `defineHonestPasswordInput()`, imperative `mount()`, and chromeless `embed.html` `postMessage` bridge.
+- `src/lab/`: Standalone Adversarial Lab PWA workbench, ThemeCAD 13-theme switcher, standard Cognotik topbar, and accessible About/Diagnostics modal.
+- `src/shared/`: Level-gated structured logger with strict zero-secret redaction and diagnostics builder.
 
-It even accounts for **Transitions**—because humans predictably put words first, numbers second, and a single `!` at the very end, moving between those steps in that order costs almost no extra bits.
+## Documentation
 
----
+- [End-User Overview (`COGNOTIK.md`)](./COGNOTIK.md)
+- [Model & Algorithm Specification (`docs/model.md`)](./docs/model.md)
+- [Data & Format Specification (`docs/format.md`)](./docs/format.md)
+- [Embedding Guide (`docs/embedding.md`)](./docs/embedding.md) & [Live Demo (`examples/embed.html`)](./examples/embed.html)
+- [Architecture (`docs/architecture.md`)](./docs/architecture.md)
+- [Security & Privacy (`docs/security.md`)](./docs/security.md)
+- [Onboarding & Agent Reference (`docs/onboarding.md`)](./docs/onboarding.md)
+- [Contributing (`CONTRIBUTING.md`)](./CONTRIBUTING.md)
 
-## Inside the Interactive Interface
+## License
 
-The user interface is designed as an **Adversarial Lab** that lets you look through the eyes of a password-cracking algorithm in real time.
-
-### 1. The Entropy Ledger & "The Human Predictability Tax"
-
-At the top of the screen, a dual-layered meter compares two numbers side by side:
-
-- **The Ghost Bar (Naive Entropy):** What a traditional calculator _thinks_ your password is worth if it were pure random noise.
-- **The Solid Bar (Honest MDL Entropy):** What your password is _actually_ worth once human patterns are compressed away.
-- **The Human Predictability Tax:** The visual gap between the two bars, showing exactly how many bits of security were lost to predictable human habits.
-
-### 2. The Parse Tree & Multi-Layer Segmentation Ribbon
-
-Directly beneath your password, the interface breaks your text into color-coded building blocks showing the exact recipe the attacker used to compress it:
-
-- **Stacked Layers:** If you type `P@ssw0rd`, you won't just see a single block. You will see a vertical stack under those characters:
-  1. _Base Layer:_ Dictionary word `"password"` (~6.4 bits)
-  2. _Modifier Layer:_ Capitalize first letter (~1.5 bits)
-  3. _Substitution Layer:_ Swap `a → @` and `o → 0` (~3.2 bits)
-- **Bit-by-Bit Accounting:** Every block and every arrow connecting them shows its exact cost in bits, adding up from left to right so you can see where your strength actually comes from.
-
-### 3. The "Attacker Knowledge" Sandbox
-
-Security depends entirely on what your adversary knows. This interactive panel lets you manipulate the attacker's brain in real time:
-
-- **Personal Context Fields:** Type in a mock name, birth year, or "previous password." If your current password is a minor tweak of your "previous password," you will watch the entire parse tree collapse into a single "Edit Distance" block costing just a few bits.
-- **Sophistication Toggles:** Checkboxes allow you to turn the attacker's capabilities on and off (e.g., _Uncheck "Knows QWERTY Keyboard Layout"_ or _Uncheck "Knows L33tspeak"_). Watching your score jump when you blind the attacker illustrates a powerful truth: _your keyboard walk is only clever if the attacker has never seen a keyboard._
-
-### 4. Competing Hypotheses Explorer
-
-Because there is more than one way to interpret a string of characters, the system shows the **runner-up interpretations** it considered before settling on the cheapest one. Hovering over a runner-up hypothesis temporarily re-draws the visual ribbon, letting you compare different ways an algorithm attempts to break down your password.
-
-### 5. Counterfactual Advisor (Smart Feedback)
-
-Instead of generic, unhelpful rules like _"Add a special character,"_ the advisor pinpoints the weakest link in your password's chain and calculates the single character change that will cause the biggest jump in real entropy—such as breaking a `1234` sequence in the middle or disrupting a spatial keyboard walk.
-
----
-
-## Why Is This Interesting?
-
-- **No Magic Numbers:** Most password tools rely on arbitrary point deductions invented by their creators. Here, every single penalty is derived from pure information theory—the actual mathematical cost of encoding data.
-- **Exposing the "Cleverness" Trap:** It visually demonstrates why the tricks people think make them safe (like `Tr0ub4dor&3` or `1qaz2wsx`) barely move the needle against a model that understands language and geometry.
-- **Making Invisible Math Tangible:** Information theory and Minimum Description Length can feel abstract. Seeing a password physically sliced into stacked layers of base words, mutations, and transition arrows turns abstract math into an intuitive visual puzzle.
-
----
-
-## Who Might Find This Useful?
-
-- **Everyday Internet Users:** Anyone who wants to build a genuine intuition for what makes a passphrase strong—and learn why a four-word phrase or a password manager is vastly superior to struggling with `P@ssw0rd1!`.
-- **Educators & Students:** Teachers of cybersecurity, cryptography, linguistics, or information theory looking for an interactive, hands-on demonstration of Shannon entropy, compression, and Kerckhoffs’s Principle.
-- **Security Communicators & Trainers:** IT and security professionals who need a compelling visual tool to show employees _why_ incremental password rotations (`Fall2024!` → `Winter2024!`) and keyboard patterns are dangerous.
-- **Product Designers & UX Researchers:** Anyone designing authentication flows who wants to see how transparent, educational feedback can guide users toward better security habits without frustrating, arbitrary rules.
+Licensed under the [Apache License, Version 2.0](./LICENSE).

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-embeddable-component",
+  "title": "Embeddable Web Component, Themes & About Diagnostics",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:25.129Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 2,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Embeddable Web Component, Themes & About Diagnostics",
+      "status": "running",
+      "entries": []
+    },
+    {
+      "title": "Component Playground & Theme Switcher",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Drop-in Web Component & live payload",
+          "imageRelPath": "screenshots/01-01-component-playground.png",
+          "alt": "Drop-in Web Component & live payload"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Daylight ThemeCAD theme and About modal",
+          "imageRelPath": "screenshots/02-02-light-theme-about.png",
+          "alt": "Daylight ThemeCAD theme and About modal"
+        }
+      ]
+    },
+    {
+      "title": "Standalone Third-Party Host Embed Demo",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Standalone third-party host embedding demo",
+          "imageRelPath": "screenshots/03-03-host-embed-demo.png",
+          "alt": "Standalone third-party host embedding demo"
+        }
+      ]
+    }
+  ]
+}

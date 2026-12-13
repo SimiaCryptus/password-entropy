@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-counterfactual-advisor",
+  "title": "Counterfactual Parse-Tree Advisor",
+  "projectName": "Honest Password Entropy",
+  "generatedAt": "2026-12-13T22:41:22.379Z",
+  "stats": {
+    "sectionsTotal": 2,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 2
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Counterfactual Parse-Tree Advisor",
+      "status": "running",
+      "entries": []
+    },
+    {
+      "title": "Inspect & Apply Counterfactual Edit",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Actionable counterfactual recommendations",
+          "imageRelPath": "screenshots/01-01-advisor-cards.png",
+          "alt": "Actionable counterfactual recommendations"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Updated entropy after applying edit",
+          "imageRelPath": "screenshots/02-02-after-edit.png",
+          "alt": "Updated entropy after applying edit"
+        }
+      ]
+    }
+  ]
+}
