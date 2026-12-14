@@ -59,12 +59,16 @@ data "aws_iam_policy_document" "s3_cloudfront" {
   }
 }
 
-# Upload a default index.html so the site is functional
+# Upload a default index.html so the site is functional on initial provision
 resource "aws_s3_object" "index" {
   bucket       = aws_s3_bucket.website.id
   key          = "index.html"
-  content      = "<html><head><title>tartlet.cognotik.com</title></head><body><h1>Welcome to tartlet.cognotik.com</h1></body></html>"
+  content      = "<html><head><title>${var.domain_name}</title></head><body><h1>Welcome to ${var.domain_name}</h1></body></html>"
   content_type = "text/html"
+
+  lifecycle {
+    ignore_changes = [content, etag, content_type, cache_control, metadata]
+  }
 }
 
 resource "aws_s3_object" "error" {

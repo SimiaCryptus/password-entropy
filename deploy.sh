@@ -46,7 +46,9 @@ resolve_distribution_id() {
     DISTRIBUTION_ID="$(aws cloudfront list-distributions \
       --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, '${BUCKET}')].Id | [0]" \
       --output text 2>/dev/null || true)"
-    [[ "$DISTRIBUTION_ID" == "None" ]] && DISTRIBUTION_ID=""
+    if [[ "$DISTRIBUTION_ID" == "None" ]]; then
+      DISTRIBUTION_ID=""
+    fi
   fi
 }
 
