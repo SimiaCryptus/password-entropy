@@ -3,21 +3,25 @@
   "slug": "01-naive-vs-honest",
   "title": "Naive Entropy vs. Honest MDL Entropy",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-13T22:41:15.971Z",
-  "clockOriginEpochMs": 1797201673459,
+  "generatedAt": "2026-12-18T17:44:59.729Z",
+  "clockOriginEpochMs": 1797615873710,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 2512
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 24080,
+    "rawVideoDurationMs": 23560
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 2512,
-      "durationMs": 2512,
+      "endMs": 24080,
+      "durationMs": 24080,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -32,46 +36,74 @@
       {
         "title": "Inspect P@ssw0rd123! Predictability Tax",
         "status": "passed",
-        "startMs": 874,
-        "endMs": 1323,
-        "durationMs": 449
+        "startMs": 885,
+        "endMs": 15071,
+        "durationMs": 14186
       },
       {
         "title": "Generate High-MDL Passphrase",
         "status": "passed",
-        "startMs": 1323,
-        "endMs": 2054,
-        "durationMs": 731
+        "startMs": 15071,
+        "endMs": 22390,
+        "durationMs": 7319
       },
       {
         "title": "Type Custom Random Password",
         "status": "passed",
-        "startMs": 2054,
-        "endMs": 2490,
-        "durationMs": 436
+        "startMs": 22390,
+        "endMs": 22834,
+        "durationMs": 444
       }
     ]
   },
   "events": [
     {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 948,
+      "endMs": 7348,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 1,
+        "text": "Traditional password meters treat P@ssw0rd123! as 78 bits of uniform randomness.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 1
+    },
+    {
       "kind": "screenshot",
       "label": "01-naive-vs-honest-ledger",
-      "startMs": 947,
-      "endMs": 1323,
+      "startMs": 7840,
+      "endMs": 8283,
       "data": {
         "slug": "01-naive-vs-honest-ledger",
         "narrative": "Dual Naive vs Honest MDL ledger",
         "imageRelPath": "screenshots/01-01-naive-vs-honest-ledger.png",
         "index": 1
       },
-      "id": 1,
-      "durationMs": 376
+      "id": 2,
+      "durationMs": 443
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 8283,
+      "endMs": 14603,
+      "durationMs": 6320,
+      "data": {
+        "cueIndex": 2,
+        "text": "Honest Password Entropy exposes the Human Predictability Tax, compressing it below 20 bits.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
     },
     {
       "kind": "click",
       "label": "labRandomPassBtn",
-      "startMs": 1323,
-      "endMs": 1523,
+      "startMs": 15071,
+      "endMs": 15293,
       "point": {
         "x": 1247.8,
         "y": 535.3,
@@ -97,28 +129,42 @@
       "data": {
         "button": "left"
       },
-      "id": 2,
-      "durationMs": 200
+      "id": 4,
+      "durationMs": 222
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 15293,
+      "endMs": 21533,
+      "durationMs": 6240,
+      "data": {
+        "cueIndex": 3,
+        "text": "Generating a four-word diceware passphrase immediately raises honest entropy above 50 bits.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 5
     },
     {
       "kind": "screenshot",
       "label": "02-diceware-passphrase",
-      "startMs": 1534,
-      "endMs": 2054,
+      "startMs": 22017,
+      "endMs": 22390,
       "data": {
         "slug": "02-diceware-passphrase",
         "narrative": "Generated 4-word diceware passphrase",
         "imageRelPath": "screenshots/02-02-diceware-passphrase.png",
         "index": 2
       },
-      "id": 3,
-      "durationMs": 520
+      "id": 6,
+      "durationMs": 373
     },
     {
       "kind": "type",
       "label": "labPasswordInput",
-      "startMs": 2080,
-      "endMs": 2146,
+      "startMs": 22414,
+      "endMs": 22489,
       "point": {
         "x": 608.6,
         "y": 535.3,
@@ -143,22 +189,22 @@
       "data": {
         "text": "xK9#mP2$vLq7"
       },
-      "id": 4,
-      "durationMs": 66
+      "id": 7,
+      "durationMs": 75
     },
     {
       "kind": "screenshot",
       "label": "03-custom-random",
-      "startMs": 2155,
-      "endMs": 2490,
+      "startMs": 22500,
+      "endMs": 22834,
       "data": {
         "slug": "03-custom-random",
         "narrative": "High-MDL random password evaluation",
         "imageRelPath": "screenshots/03-03-custom-random.png",
         "index": 3
       },
-      "id": 5,
-      "durationMs": 335
+      "id": 8,
+      "durationMs": 334
     }
   ]
 }

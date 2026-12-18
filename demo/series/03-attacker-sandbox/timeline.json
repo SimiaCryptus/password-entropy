@@ -3,21 +3,25 @@
   "slug": "03-attacker-sandbox",
   "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-13T22:41:20.478Z",
-  "clockOriginEpochMs": 1797201678384,
+  "generatedAt": "2026-12-18T17:45:51.878Z",
+  "clockOriginEpochMs": 1797615927490,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 2094
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 23200,
+    "rawVideoDurationMs": 22680
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 2094,
-      "durationMs": 2094,
+      "endMs": 23200,
+      "durationMs": 23200,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -32,16 +36,16 @@
       {
         "title": "PII Edit-Distance Rotation Collapse",
         "status": "passed",
-        "startMs": 788,
-        "endMs": 1321,
-        "durationMs": 533
+        "startMs": 817,
+        "endMs": 13298,
+        "durationMs": 12481
       },
       {
         "title": "Toggle Keyboard Walk Knowledge",
         "status": "passed",
-        "startMs": 1321,
-        "endMs": 2081,
-        "durationMs": 760
+        "startMs": 13298,
+        "endMs": 20854,
+        "durationMs": 7556
       }
     ]
   },
@@ -49,8 +53,8 @@
     {
       "kind": "click",
       "label": "PII EDIT DISTANCE Summer2024! → Summer2025!",
-      "startMs": 788,
-      "endMs": 961,
+      "startMs": 817,
+      "endMs": 1000,
       "point": {
         "x": 267.1,
         "y": 376,
@@ -76,27 +80,41 @@
         "button": "left"
       },
       "id": 1,
-      "durationMs": 173
+      "durationMs": 183
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 1012,
+      "endMs": 12452,
+      "durationMs": 11440,
+      "data": {
+        "cueIndex": 1,
+        "text": "When an attacker knows your previous password Summer2024!, rotating to Summer2025! collapses to a single edit-distance segment.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
     },
     {
       "kind": "screenshot",
       "label": "01-pii-rotation",
-      "startMs": 982,
-      "endMs": 1321,
+      "startMs": 12935,
+      "endMs": 13298,
       "data": {
         "slug": "01-pii-rotation",
         "narrative": "PII edit-distance collapse",
         "imageRelPath": "screenshots/01-01-pii-rotation.png",
         "index": 1
       },
-      "id": 2,
-      "durationMs": 339
+      "id": 3,
+      "durationMs": 363
     },
     {
       "kind": "click",
       "label": "2D KEYBOARD WALK 1qaz2wsx3edc",
-      "startMs": 1321,
-      "endMs": 1429,
+      "startMs": 13298,
+      "endMs": 13416,
       "point": {
         "x": 905.3,
         "y": 338,
@@ -121,14 +139,14 @@
       "data": {
         "button": "left"
       },
-      "id": 3,
-      "durationMs": 108
+      "id": 4,
+      "durationMs": 118
     },
     {
       "kind": "click",
       "label": "Knows Spatial Keyboard Layouts (QWERTY / Dvorak) m_walk Models physical keyboard",
-      "startMs": 1469,
-      "endMs": 1615,
+      "startMs": 13474,
+      "endMs": 13622,
       "point": {
         "x": 427,
         "y": 518.7,
@@ -153,22 +171,36 @@
       "data": {
         "button": "left"
       },
-      "id": 4,
-      "durationMs": 146
+      "id": 5,
+      "durationMs": 148
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13622,
+      "endMs": 20022,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 2,
+        "text": "Blinding the attacker by disabling keyboard-walk awareness shows how security depends on adversary knowledge.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 6
     },
     {
       "kind": "screenshot",
       "label": "02-blind-attacker",
-      "startMs": 1623,
-      "endMs": 2081,
+      "startMs": 20503,
+      "endMs": 20854,
       "data": {
         "slug": "02-blind-attacker",
         "narrative": "Entropy jump when blinding keyboard model",
         "imageRelPath": "screenshots/02-02-blind-attacker.png",
         "index": 2
       },
-      "id": 5,
-      "durationMs": 458
+      "id": 7,
+      "durationMs": 351
     }
   ]
 }

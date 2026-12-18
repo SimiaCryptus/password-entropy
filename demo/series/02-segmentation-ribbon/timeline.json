@@ -3,21 +3,25 @@
   "slug": "02-segmentation-ribbon",
   "title": "Multi-Layer Parse Tree & Competing Hypotheses",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-13T22:41:18.299Z",
-  "clockOriginEpochMs": 1797201676048,
+  "generatedAt": "2026-12-18T17:45:22.041Z",
+  "clockOriginEpochMs": 1797615903742,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 2251
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 16800,
+    "rawVideoDurationMs": 16280
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 2251,
-      "durationMs": 2251,
+      "endMs": 16800,
+      "durationMs": 16800,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -32,16 +36,16 @@
       {
         "title": "Load XKCD Tr0ub4dor&3 Preset",
         "status": "passed",
-        "startMs": 783,
-        "endMs": 1384,
-        "durationMs": 601
+        "startMs": 784,
+        "endMs": 8586,
+        "durationMs": 7802
       },
       {
         "title": "Compare Competing Hypotheses",
         "status": "passed",
-        "startMs": 1384,
-        "endMs": 2236,
-        "durationMs": 852
+        "startMs": 8586,
+        "endMs": 15658,
+        "durationMs": 7072
       }
     ]
   },
@@ -49,8 +53,8 @@
     {
       "kind": "click",
       "label": "XKCD CLASSIC Tr0ub4dor&3",
-      "startMs": 783,
-      "endMs": 920,
+      "startMs": 784,
+      "endMs": 944,
       "point": {
         "x": 551.4,
         "y": 376,
@@ -76,41 +80,69 @@
         "button": "left"
       },
       "id": 1,
-      "durationMs": 137
+      "durationMs": 160
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 957,
+      "endMs": 7677,
+      "durationMs": 6720,
+      "data": {
+        "cueIndex": 1,
+        "text": "The Segmentation Ribbon slices Tr0ub4dor&3 into stacked base generators and mutation transducers.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
     },
     {
       "kind": "screenshot",
       "label": "01-stacked-ribbon",
-      "startMs": 940,
-      "endMs": 1384,
+      "startMs": 8156,
+      "endMs": 8586,
       "data": {
         "slug": "01-stacked-ribbon",
         "narrative": "Stacked transducer layers for Tr0ub4dor&3",
         "imageRelPath": "screenshots/01-01-stacked-ribbon.png",
         "index": 1
       },
-      "id": 2,
-      "durationMs": 444
+      "id": 3,
+      "durationMs": 430
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 8839,
+      "endMs": 14519,
+      "durationMs": 5680,
+      "data": {
+        "cueIndex": 2,
+        "text": "Hovering or pinning a runner-up hypothesis re-renders the parse tree for direct comparison.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 4
     },
     {
       "kind": "screenshot",
       "label": "02-pinned-hypothesis",
-      "startMs": 1643,
-      "endMs": 2087,
+      "startMs": 14998,
+      "endMs": 15460,
       "data": {
         "slug": "02-pinned-hypothesis",
         "narrative": "Pinned alternative hypothesis on ribbon",
         "imageRelPath": "screenshots/02-02-pinned-hypothesis.png",
         "index": 2
       },
-      "id": 3,
-      "durationMs": 444
+      "id": 5,
+      "durationMs": 462
     },
     {
       "kind": "click",
       "label": "resetPreviewBtn",
-      "startMs": 2087,
-      "endMs": 2235,
+      "startMs": 15460,
+      "endMs": 15658,
       "point": {
         "x": 595.3,
         "y": -1133.1,
@@ -136,8 +168,8 @@
       "data": {
         "button": "left"
       },
-      "id": 4,
-      "durationMs": 148
+      "id": 6,
+      "durationMs": 198
     }
   ]
 }

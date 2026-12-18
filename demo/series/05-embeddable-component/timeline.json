@@ -3,21 +3,25 @@
   "slug": "05-embeddable-component",
   "title": "Embeddable Web Component, Themes & About Diagnostics",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-13T22:41:25.129Z",
-  "clockOriginEpochMs": 1797201682460,
+  "generatedAt": "2026-12-18T17:46:38.603Z",
+  "clockOriginEpochMs": 1797615978729,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 2669
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 19320,
+    "rawVideoDurationMs": 18800
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 2669,
-      "durationMs": 2669,
+      "endMs": 19320,
+      "durationMs": 19320,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -32,16 +36,16 @@
       {
         "title": "Component Playground & Theme Switcher",
         "status": "passed",
-        "startMs": 777,
-        "endMs": 1774,
-        "durationMs": 997
+        "startMs": 806,
+        "endMs": 8970,
+        "durationMs": 8164
       },
       {
         "title": "Standalone Third-Party Host Embed Demo",
         "status": "passed",
-        "startMs": 1774,
-        "endMs": 2655,
-        "durationMs": 881
+        "startMs": 8970,
+        "endMs": 16966,
+        "durationMs": 7996
       }
     ]
   },
@@ -49,8 +53,8 @@
     {
       "kind": "click",
       "label": "<honest-password-input>",
-      "startMs": 777,
-      "endMs": 896,
+      "startMs": 806,
+      "endMs": 938,
       "point": {
         "x": 615.2,
         "y": 31,
@@ -76,27 +80,41 @@
         "button": "left"
       },
       "id": 1,
-      "durationMs": 119
+      "durationMs": 132
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 952,
+      "endMs": 7512,
+      "durationMs": 6560,
+      "data": {
+        "cueIndex": 1,
+        "text": "Honest Password Entropy ships as a drop-in Shadow DOM custom element emitting live entropy-change events.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
     },
     {
       "kind": "screenshot",
       "label": "01-component-playground",
-      "startMs": 936,
-      "endMs": 1180,
+      "startMs": 7984,
+      "endMs": 8187,
       "data": {
         "slug": "01-component-playground",
         "narrative": "Drop-in Web Component & live payload",
         "imageRelPath": "screenshots/01-01-component-playground.png",
         "index": 1
       },
-      "id": 2,
-      "durationMs": 244
+      "id": 3,
+      "durationMs": 203
     },
     {
       "kind": "select",
       "label": "themeSelect",
-      "startMs": 1180,
-      "endMs": 1218,
+      "startMs": 8187,
+      "endMs": 8227,
       "point": {
         "x": 1018.5,
         "y": 31,
@@ -123,14 +141,14 @@
       "data": {
         "value": "light"
       },
-      "id": 3,
-      "durationMs": 38
+      "id": 4,
+      "durationMs": 40
     },
     {
       "kind": "click",
       "label": "openAboutBtn",
-      "startMs": 1218,
-      "endMs": 1307,
+      "startMs": 8227,
+      "endMs": 8315,
       "point": {
         "x": 1385.2,
         "y": 31,
@@ -157,28 +175,28 @@
       "data": {
         "button": "left"
       },
-      "id": 4,
-      "durationMs": 89
+      "id": 5,
+      "durationMs": 88
     },
     {
       "kind": "screenshot",
       "label": "02-light-theme-about",
-      "startMs": 1328,
-      "endMs": 1589,
+      "startMs": 8336,
+      "endMs": 8796,
       "data": {
         "slug": "02-light-theme-about",
         "narrative": "Daylight ThemeCAD theme and About modal",
         "imageRelPath": "screenshots/02-02-light-theme-about.png",
         "index": 2
       },
-      "id": 5,
-      "durationMs": 261
+      "id": 6,
+      "durationMs": 460
     },
     {
       "kind": "click",
       "label": "closeAboutBtn",
-      "startMs": 1589,
-      "endMs": 1774,
+      "startMs": 8796,
+      "endMs": 8970,
       "point": {
         "x": 961.4,
         "y": 268.5,
@@ -205,14 +223,14 @@
       "data": {
         "button": "left"
       },
-      "id": 6,
-      "durationMs": 185
+      "id": 7,
+      "durationMs": 174
     },
     {
       "kind": "click",
       "label": "toggleHostThemeBtn",
-      "startMs": 2502,
-      "endMs": 2562,
+      "startMs": 9718,
+      "endMs": 9773,
       "point": {
         "x": 342.8,
         "y": 148.5,
@@ -238,22 +256,36 @@
       "data": {
         "button": "left"
       },
-      "id": 7,
-      "durationMs": 60
+      "id": 8,
+      "durationMs": 55
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 9773,
+      "endMs": 16413,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 2,
+        "text": "The standalone embedding demo runs multiple isolated instances with host-controlled light and dark themes.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 9
     },
     {
       "kind": "screenshot",
       "label": "03-host-embed-demo",
-      "startMs": 2566,
-      "endMs": 2654,
+      "startMs": 16879,
+      "endMs": 16964,
       "data": {
         "slug": "03-host-embed-demo",
         "narrative": "Standalone third-party host embedding demo",
         "imageRelPath": "screenshots/03-03-host-embed-demo.png",
         "index": 3
       },
-      "id": 8,
-      "durationMs": 88
+      "id": 10,
+      "durationMs": 85
     }
   ]
 }
