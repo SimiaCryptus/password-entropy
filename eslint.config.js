@@ -52,6 +52,15 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/cli.ts'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.es2022,
+      },
+    },
+  },
+  {
     files: ['src/shared/logger.ts'],
     rules: {
       'no-console': 'off',

@@ -14,6 +14,9 @@
     "node": ">=22.0.0"
   },
   "sideEffects": false,
+  "bin": {
+    "pw-entropy": "./dist/pw-entropy.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/lib/index.d.ts",
@@ -30,15 +33,17 @@
   },
   "files": [
     "dist/lib",
+    "dist/pw-entropy.mjs",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "dev": "vite",
     "preview": "vite preview --port 4173",
-    "build": "npm run build:app && npm run build:lib && node scripts/build-sw.mjs",
+    "build": "npm run build:app && npm run build:lib && npm run build:cli && node scripts/build-sw.mjs",
     "build:app": "vite build",
     "build:lib": "vite build --config vite.lib.config.ts",
+    "build:cli": "node scripts/build-cli.mjs",
     "typecheck": "tsc -p tsconfig.core.json --noEmit && tsc -p tsconfig.json --noEmit",
     "lint": "eslint src tests scripts --max-warnings=0",
     "lint:fix": "eslint src tests scripts --fix --max-warnings=0",

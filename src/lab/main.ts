@@ -28,13 +28,18 @@ function registerServiceWorker(): void {
   if (!isProd || !('serviceWorker' in navigator) || globalThis.self !== globalThis.top) {
     return;
   }
-  window.addEventListener('load', () => {
+  const doRegister = (): void => {
     void navigator.serviceWorker.register('./sw.js').catch((err: unknown) => {
       log.warn('Service worker registration skipped', {
         error: err instanceof Error ? err.message : 'unknown',
       });
     });
-  });
+  };
+  if (document.readyState === 'complete') {
+    doRegister();
+  } else {
+    window.addEventListener('load', doRegister, { once: true });
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

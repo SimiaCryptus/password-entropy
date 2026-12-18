@@ -14,7 +14,13 @@ const distDir = path.join(root, 'dist');
 function walk(dir, prefix = '') {
   const files = [];
   for (const entry of readdirSync(dir)) {
-    if (entry === 'lib' || entry === 'sw.js' || entry.endsWith('.map')) continue;
+    if (
+      entry === 'lib' ||
+      entry === 'sw.js' ||
+      entry === 'pw-entropy.mjs' ||
+      entry.endsWith('.map')
+    )
+      continue;
     const full = path.join(dir, entry);
     const rel = prefix ? `${prefix}/${entry}` : entry;
     if (statSync(full).isDirectory()) {
