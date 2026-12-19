@@ -104,7 +104,7 @@
       "data": {
         "slug": "01-stacked-ribbon",
         "narrative": "Stacked transducer layers for Tr0ub4dor&3",
-        "imageRelPath": "screenshots/01-01-stacked-ribbon.png",
+        "imageRelPath": "screenshots/01-01-stacked-ribbon.webp",
         "index": 1
       },
       "id": 3,
@@ -132,7 +132,7 @@
       "data": {
         "slug": "02-pinned-hypothesis",
         "narrative": "Pinned alternative hypothesis on ribbon",
-        "imageRelPath": "screenshots/02-02-pinned-hypothesis.png",
+        "imageRelPath": "screenshots/02-02-pinned-hypothesis.webp",
         "index": 2
       },
       "id": 5,

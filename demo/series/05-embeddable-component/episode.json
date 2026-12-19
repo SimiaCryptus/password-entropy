@@ -34,13 +34,13 @@
         {
           "kind": "screenshot",
           "text": "Drop-in Web Component & live payload",
-          "imageRelPath": "screenshots/01-01-component-playground.png",
+          "imageRelPath": "screenshots/01-01-component-playground.webp",
           "alt": "Drop-in Web Component & live payload"
         },
         {
           "kind": "screenshot",
           "text": "Daylight ThemeCAD theme and About modal",
-          "imageRelPath": "screenshots/02-02-light-theme-about.png",
+          "imageRelPath": "screenshots/02-02-light-theme-about.webp",
           "alt": "Daylight ThemeCAD theme and About modal"
         }
       ]
@@ -52,7 +52,7 @@
         {
           "kind": "screenshot",
           "text": "Standalone third-party host embedding demo",
-          "imageRelPath": "screenshots/03-03-host-embed-demo.png",
+          "imageRelPath": "screenshots/03-03-host-embed-demo.webp",
           "alt": "Standalone third-party host embedding demo"
         }
       ]

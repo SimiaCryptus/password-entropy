@@ -34,13 +34,13 @@
         {
           "kind": "screenshot",
           "text": "Actionable counterfactual recommendations",
-          "imageRelPath": "screenshots/01-01-advisor-cards.png",
+          "imageRelPath": "screenshots/01-01-advisor-cards.webp",
           "alt": "Actionable counterfactual recommendations"
         },
         {
           "kind": "screenshot",
           "text": "Updated entropy after applying edit",
-          "imageRelPath": "screenshots/02-02-after-edit.png",
+          "imageRelPath": "screenshots/02-02-after-edit.webp",
           "alt": "Updated entropy after applying edit"
         }
       ]

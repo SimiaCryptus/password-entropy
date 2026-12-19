@@ -79,7 +79,7 @@
       "data": {
         "slug": "01-naive-vs-honest-ledger",
         "narrative": "Dual Naive vs Honest MDL ledger",
-        "imageRelPath": "screenshots/01-01-naive-vs-honest-ledger.png",
+        "imageRelPath": "screenshots/01-01-naive-vs-honest-ledger.webp",
         "index": 1
       },
       "id": 2,
@@ -154,7 +154,7 @@
       "data": {
         "slug": "02-diceware-passphrase",
         "narrative": "Generated 4-word diceware passphrase",
-        "imageRelPath": "screenshots/02-02-diceware-passphrase.png",
+        "imageRelPath": "screenshots/02-02-diceware-passphrase.webp",
         "index": 2
       },
       "id": 6,
@@ -200,7 +200,7 @@
       "data": {
         "slug": "03-custom-random",
         "narrative": "High-MDL random password evaluation",
-        "imageRelPath": "screenshots/03-03-custom-random.png",
+        "imageRelPath": "screenshots/03-03-custom-random.webp",
         "index": 3
       },
       "id": 8,

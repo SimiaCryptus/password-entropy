@@ -65,7 +65,7 @@
       "data": {
         "slug": "01-advisor-cards",
         "narrative": "Actionable counterfactual recommendations",
-        "imageRelPath": "screenshots/01-01-advisor-cards.png",
+        "imageRelPath": "screenshots/01-01-advisor-cards.webp",
         "index": 1
       },
       "id": 2,
@@ -125,7 +125,7 @@
       "data": {
         "slug": "02-after-edit",
         "narrative": "Updated entropy after applying edit",
-        "imageRelPath": "screenshots/02-02-after-edit.png",
+        "imageRelPath": "screenshots/02-02-after-edit.webp",
         "index": 2
       },
       "id": 5,

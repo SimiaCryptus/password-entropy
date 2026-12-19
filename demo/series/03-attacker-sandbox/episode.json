@@ -34,7 +34,7 @@
         {
           "kind": "screenshot",
           "text": "PII edit-distance collapse",
-          "imageRelPath": "screenshots/01-01-pii-rotation.png",
+          "imageRelPath": "screenshots/01-01-pii-rotation.webp",
           "alt": "PII edit-distance collapse"
         }
       ]
@@ -46,7 +46,7 @@
         {
           "kind": "screenshot",
           "text": "Entropy jump when blinding keyboard model",
-          "imageRelPath": "screenshots/02-02-blind-attacker.png",
+          "imageRelPath": "screenshots/02-02-blind-attacker.webp",
           "alt": "Entropy jump when blinding keyboard model"
         }
       ]

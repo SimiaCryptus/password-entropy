@@ -34,7 +34,7 @@
         {
           "kind": "screenshot",
           "text": "Stacked transducer layers for Tr0ub4dor&3",
-          "imageRelPath": "screenshots/01-01-stacked-ribbon.png",
+          "imageRelPath": "screenshots/01-01-stacked-ribbon.webp",
           "alt": "Stacked transducer layers for Tr0ub4dor&3"
         }
       ]
@@ -46,7 +46,7 @@
         {
           "kind": "screenshot",
           "text": "Pinned alternative hypothesis on ribbon",
-          "imageRelPath": "screenshots/02-02-pinned-hypothesis.png",
+          "imageRelPath": "screenshots/02-02-pinned-hypothesis.webp",
           "alt": "Pinned alternative hypothesis on ribbon"
         }
       ]

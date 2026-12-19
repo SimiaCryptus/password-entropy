@@ -104,7 +104,7 @@
       "data": {
         "slug": "01-pii-rotation",
         "narrative": "PII edit-distance collapse",
-        "imageRelPath": "screenshots/01-01-pii-rotation.png",
+        "imageRelPath": "screenshots/01-01-pii-rotation.webp",
         "index": 1
       },
       "id": 3,
@@ -196,7 +196,7 @@
       "data": {
         "slug": "02-blind-attacker",
         "narrative": "Entropy jump when blinding keyboard model",
-        "imageRelPath": "screenshots/02-02-blind-attacker.png",
+        "imageRelPath": "screenshots/02-02-blind-attacker.webp",
         "index": 2
       },
       "id": 7,
