@@ -1,61 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-default-theme="system">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Attacker Knowledge Sandbox &amp; Kerckhoffs Principle</title>
-  <meta name="demo-duration" content="23.2s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="2" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../index.html">Demo Series</a></nav>
-        
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attacker Knowledge Sandbox &amp; Kerckhoffs Principle</title>
+    <meta name="demo-duration" content="23.2s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="2" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs"><a href="../index.html">Demo Series</a></nav>
+        </div>
+        <h1>Attacker Knowledge Sandbox &amp; Kerckhoffs Principle</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-18T17:45:51.879Z</li>
+          <li><strong>Tests:</strong> 2/3 passed</li>
+          <li><strong>Screenshots:</strong> 2</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (23.2s, 2 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Attacker Knowledge Sandbox &amp; Kerckhoffs Principle</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-18T17:45:51.879Z</li>
-        <li><strong>Tests:</strong> 2/3 passed</li>
-        <li><strong>Screenshots:</strong> 2</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (23.2s, 2 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Attacker Knowledge Sandbox &amp; Kerckhoffs Principle <span class="status-badge running">RUNNING</span></h2>
-
-    </section>
-    <section class="report-section">
-      <h2>2. PII Edit-Distance Rotation Collapse <span class="status-badge passed">PASS</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Attacker Knowledge Sandbox &amp; Kerckhoffs Principle
+          <span class="status-badge running">RUNNING</span>
+        </h2>
+      </section>
+      <section class="report-section">
+        <h2>
+          2. PII Edit-Distance Rotation Collapse <span class="status-badge passed">PASS</span>
+        </h2>
         <figure class="screenshot-card">
           <figcaption>PII edit-distance collapse</figcaption>
-          <img src="screenshots/01-01-pii-rotation.webp" alt="PII edit-distance collapse" loading="lazy" />
+          <img
+            src="screenshots/01-01-pii-rotation.webp"
+            alt="PII edit-distance collapse"
+            loading="lazy"
+          />
         </figure>
-    </section>
-    <section class="report-section">
-      <h2>3. Toggle Keyboard Walk Knowledge <span class="status-badge passed">PASS</span></h2>
+      </section>
+      <section class="report-section">
+        <h2>3. Toggle Keyboard Walk Knowledge <span class="status-badge passed">PASS</span></h2>
         <figure class="screenshot-card">
           <figcaption>Entropy jump when blinding keyboard model</figcaption>
-          <img src="screenshots/02-02-blind-attacker.webp" alt="Entropy jump when blinding keyboard model" loading="lazy" />
+          <img
+            src="screenshots/02-02-blind-attacker.webp"
+            alt="Entropy jump when blinding keyboard model"
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Honest Password Entropy</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">
+      Generated by <code>Honest Password Entropy</code> Playwright demo suite.
+    </footer>
+  </body>
 </html>

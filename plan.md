@@ -80,20 +80,20 @@ Given a password $S$ of length $N$ and active attacker capabilities $\mathcal{M}
        $$\text{Cost} = \log_2 |V| + k_{\text{turns}} \cdot \log_2(\text{deg}(v)) + L_{\mathbb{N}}(\text{length})$$
      - Captures straight runs (`qwerty`, `12345`), vertical/diagonal columns (`zaq1`, `1qaz2wsx`), and shifted walks (`!@#$%`).
    - **Pattern Generators (`patterns.js`)**:
-     - **Repetition ($m_{\text{rep}}$)**: Detects character runs (`aaaa`) or repeated preceding tokens (`abcabc`). Cost is reference index + $L_{\mathbb{N}}(\text{count})$.
-     - **Sequences ($m_{\text{seq}}$)**: Detects arithmetic progressions in ASCII codepoints (`abcd`, `9876`, `2468`) as well as calendar/date patterns (`1990`–`2029`, `MMDD`, month/day names).
+     - **Repetition ($m\_{\text{rep}}$)**: Detects character runs (`aaaa`) or repeated preceding tokens (`abcabc`). Cost is reference index + $L_{\mathbb{N}}(\text{count})$.
+     - **Sequences ($m\_{\text{seq}}$)**: Detects arithmetic progressions in ASCII codepoints (`abcd`, `9876`, `2468`) as well as calendar/date patterns (`1990`–`2029`, `MMDD`, month/day names).
    - **Personal Information Priors (`pii.js`)**:
      - Dynamically builds a high-priority micro-dictionary from user-supplied fields (Full Name, Username, Birthdate parts, Pet/Partner Name, Previous Password).
      - Assigns high prior probability ($2.5\text{–}4.5\text{ bits}$ per token).
 
 2. **Relational & Mutation Transducers (`transducers.js`)**:
    - Rather than treating `P@ssw0rd` or `correct_h0rse` as random symbols, candidate spans are passed through composable inverse transducers before querying Dictionary and PII generators:
-     - **Case Modifier Layer ($T_{\text{case}}$)**:
+     - **Case Modifier Layer ($T\_{\text{case}}$)**:
        - All-lowercase ($0.2\text{ bits}$), Title Case ($1.5\text{ bits}$), ALL CAPS ($1.8\text{ bits}$), End-Capitalized ($2.5\text{ bits}$), or Arbitrary Mask ($\log_2 \binom{L}{k} + L_{\mathbb{N}}(k)$).
-     - **L33t Substitution Layer ($T_{\text{sub}}$)**:
+     - **L33t Substitution Layer ($T\_{\text{sub}}$)**:
        - Maps characters like `@->a, 4->a, 0->o, 3->e, 1->i/l, $->s, !->i, 7->t`.
        - Computes exact bit cost: $\sum_{pos} -\log_2 P_{\text{sub}}(s'_{pos} \mid s_{pos})$.
-     - **Edit / Hamming Distance Layer ($T_{\text{edit}}$)**:
+     - **Edit / Hamming Distance Layer ($T\_{\text{edit}}$)**:
        - Computes Damerau-Levenshtein distance $d \le 2$ against PII tokens (especially Previous Password) and top dictionary words.
        - Cost: $L_{\mathbb{N}}(d) + d \cdot (\log_2(\text{op}) + \log_2 |s| + \log_2 |\Sigma|)$.
    - Each multi-layer candidate stores an ordered `layers` array:
@@ -113,13 +113,13 @@ Given a password $S$ of length $N$ and active attacker capabilities $\mathcal{M}
 
 - Constructs a DAG where vertices are character indices $0 \dots N$ and directed multiedges $(i, j, e)$ represent every valid generator/transducer derivation of $S[i..j]$.
 - Uses a generalized **K-Best Viterbi algorithm** (Yen's/trellis top-$K$ dynamic programming) to find:
-  1.  **Optimal Derivation $\pi^*$**: Minimizes $L(\pi) + L(S \mid \pi)$, yielding Honest Entropy $H^*(S)$.
+  1.  **Optimal Derivation $\pi^\*$**: Minimizes $L(\pi) + L(S \mid \pi)$, yielding Honest Entropy $H^*(S)$.
   2.  **Runner-Up Hypotheses ($\pi_2, \pi_3, \dots$)**: Distinct structural parses (e.g., alternative word boundaries, keyboard walk vs. dictionary interpretation, pure frequency model, and pure naive model) to populate the **Competing Hypotheses Explorer**.
 
 ### 3.5. Counterfactual Gradient Engine (`counterfactuals.js`)
 
 - Analyzes $\pi^*$ to find the weakest link (lowest bits-per-character segment).
-- Evaluates targeted single-character mutations (substituting the middle of a keyboard walk or sequence, breaking a dictionary word or PII match, changing a predictable trailing digit/symbol) and re-runs the solver to find the edit $S \to S'$ that maximizes $\Delta H^* = H^*(S') - H^*(S)$.
+- Evaluates targeted single-character mutations (substituting the middle of a keyboard walk or sequence, breaking a dictionary word or PII match, changing a predictable trailing digit/symbol) and re-runs the solver to find the edit $S \to S'$ that maximizes $\Delta H^* = H^_(S') - H^_(S)$.
 - Outputs human-readable causal explanations with exact bit deltas (e.g., _"Segment `1234` costs only 4.1 bits as an ascending sequence. Changing `3` → `8` breaks the sequence and adds +9.4 bits."_).
 
 ---

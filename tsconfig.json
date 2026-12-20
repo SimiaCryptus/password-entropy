@@ -16,6 +16,12 @@
     "allowJs": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "vite.config.ts", "vite.lib.config.ts", "vitest.config.ts"],
+  "include": [
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "vite.config.ts",
+    "vite.lib.config.ts",
+    "vitest.config.ts"
+  ],
   "exclude": ["dist", "node_modules", "e2e", "demo"]
 }

@@ -37,44 +37,44 @@ For a derivation $\pi = (m_1, m_2, \dots, m_k)$ that segments the password into 
 
 #### A. Character-Level Generators (Zero-Order & First-Order)
 
-- **Uniform Charset ($m_{\text{unif}}$)**: Assumes uniform selection from an active character set $C$ (e.g., lowercase, digits, symbols).
+- **Uniform Charset ($m\_{\text{unif}}$)**: Assumes uniform selection from an active character set $C$ (e.g., lowercase, digits, symbols).
   $$\text{Cost per char} = \log_2 |C|$$
-- **Corpus-Weighted Charset ($m_{\text{freq}}$)**: Characters weighted by natural language or leaked password frequency $P_{\text{corpus}}(c)$.
+- **Corpus-Weighted Charset ($m\_{\text{freq}}$)**: Characters weighted by natural language or leaked password frequency $P_{\text{corpus}}(c)$.
   $$\text{Cost per char} = -\log_2 P_{\text{corpus}}(c)$$
 
 #### B. Lexical & Dictionary Generators
 
-- **Uniform Dictionary ($m_{\text{dict-u}}$)**: Picks a word from a dictionary $D$ of size $|D|$ with equal probability.
+- **Uniform Dictionary ($m\_{\text{dict-u}}$)**: Picks a word from a dictionary $D$ of size $|D|$ with equal probability.
   $$\text{Cost} = \log_2 |D|$$
-- **Frequency-Weighted Dictionary ($m_{\text{dict-f}}$)**: Words weighted by corpus frequency (e.g., Zipf's Law distribution). Common words cost significantly fewer bits than obscure words.
+- **Frequency-Weighted Dictionary ($m\_{\text{dict-f}}$)**: Words weighted by corpus frequency (e.g., Zipf's Law distribution). Common words cost significantly fewer bits than obscure words.
   $$\text{Cost}(w) = -\log_2 P_{\text{dict}}(w)$$
 
 #### C. Keyboard & Spatial Generators
 
 Models the physical layout of a keyboard as a coordinate grid $G = (V, E)$.
 
-- **Geometric Walk ($m_{\text{walk}}$)**: Defines a path via a starting key $v_0$, a direction vector $\vec{d}$, and a run length $n$ (e.g., `qwerty`, `12345`, `zaq1`).
+- **Geometric Walk ($m\_{\text{walk}}$)**: Defines a path via a starting key $v_0$, a direction vector $\vec{d}$, and a run length $n$ (e.g., `qwerty`, `12345`, `zaq1`).
   $$\text{Cost} = \underbrace{\log_2 |V|}_{\text{Start key}} + \underbrace{\log_2 (\text{deg}(v))}_{\text{Direction}} + \underbrace{L_{\mathbb{N}}(n)}_{\text{Length encoding}}$$
-- **State Modifiers ($m_{\text{mod}}$)**: Models sticky keys or shift-patterns (e.g., Capitalizing the first letter, holding Shift for a run of characters). Pay a small transition cost to toggle the modifier state rather than paying for a larger character set.
+- **State Modifiers ($m\_{\text{mod}}$)**: Models sticky keys or shift-patterns (e.g., Capitalizing the first letter, holding Shift for a run of characters). Pay a small transition cost to toggle the modifier state rather than paying for a larger character set.
 
 #### D. Common Pattern Generators
 
-- **Repetition ($m_{\text{rep}}$)**: Repeats the previous token or character $n$ times (e.g., `aaaa`, `passpass`).
+- **Repetition ($m\_{\text{rep}}$)**: Repeats the previous token or character $n$ times (e.g., `aaaa`, `passpass`).
   $$\text{Cost} = L_{\mathbb{N}}(n)$$
-- **Sequences ($m_{\text{seq}}$)**: Ascii or logical sequences (`abcd`, `9876`, months, days) parameterized by start, step, and length.
+- **Sequences ($m\_{\text{seq}}$)**: Ascii or logical sequences (`abcd`, `9876`, months, days) parameterized by start, step, and length.
 
 #### E. Contextual & User-Specific Priors
 
-- **Personal Information ($m_{\text{pii}}$)**: A small, high-probability dictionary populated by user metadata (username, name, birth year, email segments, pet names, previous passwords).
+- **Personal Information ($m\_{\text{pii}}$)**: A small, high-probability dictionary populated by user metadata (username, name, birth year, email segments, pet names, previous passwords).
   $$\text{Cost}(w) = -\log_2 P_{\text{pii}}(w) \quad (\text{typically } \ll 5 \text{ bits})$$
 
 #### F. Relational & Mutation Operators (Transducers)
 
 Instead of generating characters from scratch, transducers modify the output of another generator $s \to s'$. The cost is the base generator cost plus the mutation cost.
 
-- **L33t / Common Substitutions ($T_{\text{sub}}$)**: Applies a probabilistic substitution table (e.g., $a \to @$, $s \to \$$, $o \to 0$).
+- **L33t / Common Substitutions ($T\_{\text{sub}}$)**: Applies a probabilistic substitution table (e.g., $a \to @$, $s \to \$$, $o \to 0$).
   $$\text{Cost}(s' \mid s) = \sum_{j} -\log_2 P_{\text{sub}}(s'_j \mid s_j)$$
-- **Edit / Hamming Distance ($T_{\text{edit}}$)**: Models a password as a minor mutation (insertion, deletion, swap) of a known word or previous password.
+- **Edit / Hamming Distance ($T\_{\text{edit}}$)**: Models a password as a minor mutation (insertion, deletion, swap) of a known word or previous password.
   $$\text{Cost}(s' \mid s) = \underbrace{L_{\mathbb{N}}(d)}_{\text{Num edits}} + d \cdot (\underbrace{\log_2 |s|}_{\text{Position}} + \underbrace{\log_2 |\Sigma|}_{\text{New char}})$$
 
 ---
