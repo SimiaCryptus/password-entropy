@@ -1,0 +1,3 @@
+# robots.txt for Honest Password Entropy (https://pw.cognotik.com)
+User-agent: *
+Allow: /
