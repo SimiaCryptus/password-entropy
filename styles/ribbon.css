@@ -87,6 +87,7 @@
 
 .ribbon-scroll-viewport {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 8px 4px 14px;
 }
 
@@ -359,4 +360,16 @@
 .mdl-equation-bar .eq-rhs {
   color: #f8fafc;
   margin-left: auto;
+}
+
+@media (width <= 760px) {
+  .reset-preview-btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment-column:hover {
+    transform: none;
+  }
 }

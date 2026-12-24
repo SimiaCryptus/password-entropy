@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Honest Password Entropy — MDL Password Strength Lab</title>
     <link rel="canonical" href="https://pw.cognotik.com/" />
     <meta property="og:type" content="website" />
@@ -60,24 +60,32 @@
           <img src="./favicon.svg" alt="" width="24" height="24" class="topbar-emblem" />
           <span class="topbar-title">Honest Password Entropy</span>
         </div>
-        <nav class="mode-tabs" aria-label="View Mode">
+        <div class="mode-tabs" role="tablist" aria-label="View Mode">
           <button
             type="button"
+            id="tabLabView"
             class="mode-tab-btn active"
+            role="tab"
             data-tab-target="labViewPanel"
             aria-selected="true"
+            aria-controls="labViewPanel"
+            tabindex="0"
           >
             Adversarial Lab
           </button>
           <button
             type="button"
+            id="tabComponentView"
             class="mode-tab-btn"
+            role="tab"
             data-tab-target="componentViewPanel"
             aria-selected="false"
+            aria-controls="componentViewPanel"
+            tabindex="-1"
           >
             &lt;honest-password-input&gt;
           </button>
-        </nav>
+        </div>
       </div>
 
       <div class="topbar-right">
@@ -131,7 +139,7 @@
       </div>
     </header>
 
-    <div class="app-container">
+    <main class="app-container" aria-label="Workspace">
       <section class="lab-hero" aria-label="Overview">
         <div class="brand-eyebrow">Kerckhoffs's Principle · Minimum Description Length</div>
         <h1 class="lab-title">Honest Password Entropy</h1>
@@ -142,7 +150,13 @@
         </p>
       </section>
 
-      <main id="labViewPanel" class="tab-view-panel">
+      <section
+        id="labViewPanel"
+        class="tab-view-panel"
+        role="tabpanel"
+        aria-labelledby="tabLabView"
+        tabindex="0"
+      >
         <section class="preset-section" aria-label="Preset Scenarios">
           <div class="preset-header-row">
             <span class="preset-label-title">Curated MDL Scenarios</span>
@@ -202,9 +216,16 @@
           class="section-mount"
           aria-label="Competing Hypotheses Explorer"
         ></section>
-      </main>
+      </section>
 
-      <section id="componentViewPanel" class="tab-view-panel" style="display: none">
+      <section
+        id="componentViewPanel"
+        class="tab-view-panel"
+        role="tabpanel"
+        aria-labelledby="tabComponentView"
+        tabindex="0"
+        hidden
+      >
         <div class="showcase-grid">
           <div class="attacker-card">
             <div class="card-header">
@@ -251,7 +272,7 @@
           </div>
         </div>
       </section>
-    </div>
+    </main>
 
     <dialog
       id="aboutDialog"

@@ -15,6 +15,7 @@ import { renderAdvisorView } from './advisor-view.ts';
 import { renderAttackerPanel } from './attacker-panel.ts';
 import { renderHypothesesView } from './hypotheses-view.ts';
 import { renderLedgerView } from './ledger-view.ts';
+import { initModeTabs } from './mode-tabs.ts';
 import { renderRibbonView } from './ribbon-view.ts';
 import { labStore, PRESET_SCENARIOS } from './state.ts';
 import { initTopbar } from './topbar.ts';
@@ -61,21 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hypothesesContainer = document.getElementById('hypothesesMount');
   const advisorContainer = document.getElementById('advisorMount');
 
-  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-tab-target]');
-  const tabPanels = document.querySelectorAll<HTMLElement>('.tab-view-panel');
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.tabTarget;
-      tabButtons.forEach((b) => {
-        b.classList.toggle('active', b === btn);
-        b.setAttribute('aria-selected', String(b === btn));
-      });
-      tabPanels.forEach((panel) => {
-        panel.style.display = panel.id === targetId ? 'block' : 'none';
-      });
-    });
-  });
+  initModeTabs(document);
 
   function renderPresets(activePresetId: string | null): void {
     if (!presetBar) return;
