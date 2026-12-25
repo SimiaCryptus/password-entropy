@@ -3,8 +3,8 @@
   "slug": "01-naive-vs-honest",
   "title": "Naive Entropy vs. Honest MDL Entropy",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:44:59.729Z",
-  "clockOriginEpochMs": 1797615873710,
+  "generatedAt": "2026-12-25T04:04:38.137Z",
+  "clockOriginEpochMs": 1798171450424,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,15 +13,15 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 24080,
-    "rawVideoDurationMs": 23560
+    "durationMs": 25840,
+    "rawVideoDurationMs": 25320
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 24080,
-      "durationMs": 24080,
+      "endMs": 25840,
+      "durationMs": 25840,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -36,23 +36,23 @@
       {
         "title": "Inspect P@ssw0rd123! Predictability Tax",
         "status": "passed",
-        "startMs": 885,
-        "endMs": 15071,
-        "durationMs": 14186
+        "startMs": 824,
+        "endMs": 15682,
+        "durationMs": 14858
       },
       {
         "title": "Generate High-MDL Passphrase",
         "status": "passed",
-        "startMs": 15071,
-        "endMs": 22390,
-        "durationMs": 7319
+        "startMs": 15682,
+        "endMs": 23774,
+        "durationMs": 8092
       },
       {
         "title": "Type Custom Random Password",
         "status": "passed",
-        "startMs": 22390,
-        "endMs": 22834,
-        "durationMs": 444
+        "startMs": 23774,
+        "endMs": 24889,
+        "durationMs": 1115
       }
     ]
   },
@@ -60,8 +60,8 @@
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 948,
-      "endMs": 7348,
+      "startMs": 886,
+      "endMs": 7286,
       "durationMs": 6400,
       "data": {
         "cueIndex": 1,
@@ -74,8 +74,8 @@
     {
       "kind": "screenshot",
       "label": "01-naive-vs-honest-ledger",
-      "startMs": 7840,
-      "endMs": 8283,
+      "startMs": 7775,
+      "endMs": 8892,
       "data": {
         "slug": "01-naive-vs-honest-ledger",
         "narrative": "Dual Naive vs Honest MDL ledger",
@@ -83,13 +83,13 @@
         "index": 1
       },
       "id": 2,
-      "durationMs": 443
+      "durationMs": 1117
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 8283,
-      "endMs": 14603,
+      "startMs": 8892,
+      "endMs": 15212,
       "durationMs": 6320,
       "data": {
         "cueIndex": 2,
@@ -102,8 +102,8 @@
     {
       "kind": "click",
       "label": "labRandomPassBtn",
-      "startMs": 15071,
-      "endMs": 15293,
+      "startMs": 15682,
+      "endMs": 15876,
       "point": {
         "x": 1247.8,
         "y": 535.3,
@@ -130,13 +130,13 @@
         "button": "left"
       },
       "id": 4,
-      "durationMs": 222
+      "durationMs": 194
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 15293,
-      "endMs": 21533,
+      "startMs": 15876,
+      "endMs": 22116,
       "durationMs": 6240,
       "data": {
         "cueIndex": 3,
@@ -149,8 +149,8 @@
     {
       "kind": "screenshot",
       "label": "02-diceware-passphrase",
-      "startMs": 22017,
-      "endMs": 22390,
+      "startMs": 22604,
+      "endMs": 23774,
       "data": {
         "slug": "02-diceware-passphrase",
         "narrative": "Generated 4-word diceware passphrase",
@@ -158,13 +158,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 373
+      "durationMs": 1170
     },
     {
       "kind": "type",
       "label": "labPasswordInput",
-      "startMs": 22414,
-      "endMs": 22489,
+      "startMs": 23799,
+      "endMs": 23874,
       "point": {
         "x": 608.6,
         "y": 535.3,
@@ -195,8 +195,8 @@
     {
       "kind": "screenshot",
       "label": "03-custom-random",
-      "startMs": 22500,
-      "endMs": 22834,
+      "startMs": 23882,
+      "endMs": 24889,
       "data": {
         "slug": "03-custom-random",
         "narrative": "High-MDL random password evaluation",
@@ -204,7 +204,7 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 334
+      "durationMs": 1007
     }
   ]
 }

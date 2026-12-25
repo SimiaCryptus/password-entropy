@@ -1,10 +1,10 @@
 WEBVTT
 
 1
-00:00:00.952 --> 00:00:07.512
+00:00:00.873 --> 00:00:07.433
 Honest Password Entropy ships as a drop-in Shadow DOM custom element emitting live entropy-change events.
 
 2
-00:00:09.773 --> 00:00:16.413
+00:00:10.223 --> 00:00:16.863
 The standalone embedding demo runs multiple isolated instances with host-controlled light and dark themes.
 

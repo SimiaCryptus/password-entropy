@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:46:38.776Z",
+  "generatedAt": "2026-12-25T04:06:02.848Z",
   "episodes": [
     {
       "slug": "01-naive-vs-honest",
       "title": "Naive Entropy vs. Honest MDL Entropy",
-      "duration": "24.1s",
-      "durationSec": 24.08,
+      "duration": "25.8s",
+      "durationSec": 25.84,
       "provider": "elevenlabs",
       "cueCount": 3,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-segmentation-ribbon",
       "title": "Multi-Layer Parse Tree & Competing Hypotheses",
-      "duration": "16.8s",
-      "durationSec": 16.8,
+      "duration": "19.0s",
+      "durationSec": 18.96,
       "provider": "elevenlabs",
       "cueCount": 2,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-attacker-sandbox",
       "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
-      "duration": "23.2s",
-      "durationSec": 23.2,
+      "duration": "23.3s",
+      "durationSec": 23.32,
       "provider": "elevenlabs",
       "cueCount": 2,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-counterfactual-advisor",
       "title": "Counterfactual Parse-Tree Advisor",
-      "duration": "17.4s",
-      "durationSec": 17.4,
+      "duration": "17.8s",
+      "durationSec": 17.8,
       "provider": "elevenlabs",
       "cueCount": 2,
       "hasVideo": true,
@@ -62,8 +62,8 @@
     {
       "slug": "05-embeddable-component",
       "title": "Embeddable Web Component, Themes & About Diagnostics",
-      "duration": "19.3s",
-      "durationSec": 19.32,
+      "duration": "18.9s",
+      "durationSec": 18.88,
       "provider": "elevenlabs",
       "cueCount": 2,
       "hasVideo": true,

@@ -3,8 +3,8 @@
   "slug": "03-attacker-sandbox",
   "title": "Attacker Knowledge Sandbox & Kerckhoffs Principle",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:45:51.878Z",
-  "clockOriginEpochMs": 1797615927490,
+  "generatedAt": "2026-12-25T04:05:22.958Z",
+  "clockOriginEpochMs": 1798171497659,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,15 +13,15 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 23200,
-    "rawVideoDurationMs": 22680
+    "durationMs": 23320,
+    "rawVideoDurationMs": 22800
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 23200,
-      "durationMs": 23200,
+      "endMs": 23320,
+      "durationMs": 23320,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -36,16 +36,16 @@
       {
         "title": "PII Edit-Distance Rotation Collapse",
         "status": "passed",
-        "startMs": 817,
-        "endMs": 13298,
-        "durationMs": 12481
+        "startMs": 717,
+        "endMs": 13941,
+        "durationMs": 13224
       },
       {
         "title": "Toggle Keyboard Walk Knowledge",
         "status": "passed",
-        "startMs": 13298,
-        "endMs": 20854,
-        "durationMs": 7556
+        "startMs": 13941,
+        "endMs": 22251,
+        "durationMs": 8310
       }
     ]
   },
@@ -53,8 +53,8 @@
     {
       "kind": "click",
       "label": "PII EDIT DISTANCE Summer2024! → Summer2025!",
-      "startMs": 817,
-      "endMs": 1000,
+      "startMs": 717,
+      "endMs": 895,
       "point": {
         "x": 267.1,
         "y": 376,
@@ -80,13 +80,13 @@
         "button": "left"
       },
       "id": 1,
-      "durationMs": 183
+      "durationMs": 178
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 1012,
-      "endMs": 12452,
+      "startMs": 909,
+      "endMs": 12349,
       "durationMs": 11440,
       "data": {
         "cueIndex": 1,
@@ -99,8 +99,8 @@
     {
       "kind": "screenshot",
       "label": "01-pii-rotation",
-      "startMs": 12935,
-      "endMs": 13298,
+      "startMs": 12827,
+      "endMs": 13941,
       "data": {
         "slug": "01-pii-rotation",
         "narrative": "PII edit-distance collapse",
@@ -108,13 +108,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 363
+      "durationMs": 1114
     },
     {
       "kind": "click",
       "label": "2D KEYBOARD WALK 1qaz2wsx3edc",
-      "startMs": 13298,
-      "endMs": 13416,
+      "startMs": 13941,
+      "endMs": 14058,
       "point": {
         "x": 905.3,
         "y": 338,
@@ -140,13 +140,13 @@
         "button": "left"
       },
       "id": 4,
-      "durationMs": 118
+      "durationMs": 117
     },
     {
       "kind": "click",
       "label": "Knows Spatial Keyboard Layouts (QWERTY / Dvorak) m_walk Models physical keyboard",
-      "startMs": 13474,
-      "endMs": 13622,
+      "startMs": 14128,
+      "endMs": 14279,
       "point": {
         "x": 427,
         "y": 518.7,
@@ -172,13 +172,13 @@
         "button": "left"
       },
       "id": 5,
-      "durationMs": 148
+      "durationMs": 151
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13622,
-      "endMs": 20022,
+      "startMs": 14279,
+      "endMs": 20679,
       "durationMs": 6400,
       "data": {
         "cueIndex": 2,
@@ -191,8 +191,8 @@
     {
       "kind": "screenshot",
       "label": "02-blind-attacker",
-      "startMs": 20503,
-      "endMs": 20854,
+      "startMs": 21155,
+      "endMs": 22251,
       "data": {
         "slug": "02-blind-attacker",
         "narrative": "Entropy jump when blinding keyboard model",
@@ -200,7 +200,7 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 351
+      "durationMs": 1096
     }
   ]
 }

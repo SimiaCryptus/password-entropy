@@ -3,8 +3,8 @@
   "slug": "04-counterfactual-advisor",
   "title": "Counterfactual Parse-Tree Advisor",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:46:14.262Z",
-  "clockOriginEpochMs": 1797615956033,
+  "generatedAt": "2026-12-25T04:05:42.231Z",
+  "clockOriginEpochMs": 1798171523026,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,15 +13,15 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 17400,
-    "rawVideoDurationMs": 16880
+    "durationMs": 17800,
+    "rawVideoDurationMs": 17280
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 17400,
-      "durationMs": 17400,
+      "endMs": 17800,
+      "durationMs": 17800,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -36,9 +36,9 @@
       {
         "title": "Inspect & Apply Counterfactual Edit",
         "status": "passed",
-        "startMs": 794,
-        "endMs": 15046,
-        "durationMs": 14252
+        "startMs": 724,
+        "endMs": 16675,
+        "durationMs": 15951
       }
     ]
   },
@@ -46,8 +46,8 @@
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 890,
-      "endMs": 7370,
+      "startMs": 846,
+      "endMs": 7326,
       "durationMs": 6480,
       "data": {
         "cueIndex": 1,
@@ -60,8 +60,8 @@
     {
       "kind": "screenshot",
       "label": "01-advisor-cards",
-      "startMs": 7851,
-      "endMs": 8292,
+      "startMs": 7798,
+      "endMs": 9089,
       "data": {
         "slug": "01-advisor-cards",
         "narrative": "Actionable counterfactual recommendations",
@@ -69,13 +69,13 @@
         "index": 1
       },
       "id": 2,
-      "durationMs": 441
+      "durationMs": 1291
     },
     {
       "kind": "click",
       "label": "Apply Edit →",
-      "startMs": 8292,
-      "endMs": 8474,
+      "startMs": 9089,
+      "endMs": 9256,
       "point": {
         "x": 163.8,
         "y": 499.8,
@@ -101,13 +101,13 @@
         "button": "left"
       },
       "id": 3,
-      "durationMs": 182
+      "durationMs": 167
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 8474,
-      "endMs": 14154,
+      "startMs": 9256,
+      "endMs": 14936,
       "durationMs": 5680,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "screenshot",
       "label": "02-after-edit",
-      "startMs": 14640,
-      "endMs": 15046,
+      "startMs": 15414,
+      "endMs": 16674,
       "data": {
         "slug": "02-after-edit",
         "narrative": "Updated entropy after applying edit",
@@ -129,7 +129,7 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 406
+      "durationMs": 1260
     }
   ]
 }

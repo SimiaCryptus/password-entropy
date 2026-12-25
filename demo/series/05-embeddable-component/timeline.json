@@ -3,8 +3,8 @@
   "slug": "05-embeddable-component",
   "title": "Embeddable Web Component, Themes & About Diagnostics",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:46:38.603Z",
-  "clockOriginEpochMs": 1797615978729,
+  "generatedAt": "2026-12-25T04:06:02.675Z",
+  "clockOriginEpochMs": 1798171542301,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,15 +13,15 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 19320,
-    "rawVideoDurationMs": 18800
+    "durationMs": 18880,
+    "rawVideoDurationMs": 18360
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 19320,
-      "durationMs": 19320,
+      "endMs": 18880,
+      "durationMs": 18880,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -36,25 +36,25 @@
       {
         "title": "Component Playground & Theme Switcher",
         "status": "passed",
-        "startMs": 806,
-        "endMs": 8970,
-        "durationMs": 8164
+        "startMs": 722,
+        "endMs": 9458,
+        "durationMs": 8736
       },
       {
         "title": "Standalone Third-Party Host Embed Demo",
         "status": "passed",
-        "startMs": 8970,
-        "endMs": 16966,
-        "durationMs": 7996
+        "startMs": 9458,
+        "endMs": 17781,
+        "durationMs": 8323
       }
     ]
   },
   "events": [
     {
       "kind": "click",
-      "label": "<honest-password-input>",
-      "startMs": 806,
-      "endMs": 938,
+      "label": "tabComponentView",
+      "startMs": 722,
+      "endMs": 861,
       "point": {
         "x": 615.2,
         "y": 31,
@@ -73,20 +73,22 @@
       },
       "target": {
         "tag": "button",
+        "id": "tabComponentView",
         "className": "mode-tab-btn",
+        "role": "tab",
         "text": "<honest-password-input>"
       },
       "data": {
         "button": "left"
       },
       "id": 1,
-      "durationMs": 132
+      "durationMs": 139
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 952,
-      "endMs": 7512,
+      "startMs": 873,
+      "endMs": 7433,
       "durationMs": 6560,
       "data": {
         "cueIndex": 1,
@@ -99,8 +101,8 @@
     {
       "kind": "screenshot",
       "label": "01-component-playground",
-      "startMs": 7984,
-      "endMs": 8187,
+      "startMs": 7901,
+      "endMs": 8451,
       "data": {
         "slug": "01-component-playground",
         "narrative": "Drop-in Web Component & live payload",
@@ -108,13 +110,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 203
+      "durationMs": 550
     },
     {
       "kind": "select",
       "label": "themeSelect",
-      "startMs": 8187,
-      "endMs": 8227,
+      "startMs": 8451,
+      "endMs": 8490,
       "point": {
         "x": 1018.5,
         "y": 31,
@@ -142,13 +144,13 @@
         "value": "light"
       },
       "id": 4,
-      "durationMs": 40
+      "durationMs": 39
     },
     {
       "kind": "click",
       "label": "openAboutBtn",
-      "startMs": 8227,
-      "endMs": 8315,
+      "startMs": 8490,
+      "endMs": 8569,
       "point": {
         "x": 1385.2,
         "y": 31,
@@ -176,13 +178,13 @@
         "button": "left"
       },
       "id": 5,
-      "durationMs": 88
+      "durationMs": 79
     },
     {
       "kind": "screenshot",
       "label": "02-light-theme-about",
-      "startMs": 8336,
-      "endMs": 8796,
+      "startMs": 8591,
+      "endMs": 9419,
       "data": {
         "slug": "02-light-theme-about",
         "narrative": "Daylight ThemeCAD theme and About modal",
@@ -190,13 +192,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 460
+      "durationMs": 828
     },
     {
       "kind": "click",
       "label": "closeAboutBtn",
-      "startMs": 8796,
-      "endMs": 8970,
+      "startMs": 9419,
+      "endMs": 9458,
       "point": {
         "x": 961.4,
         "y": 268.5,
@@ -224,13 +226,13 @@
         "button": "left"
       },
       "id": 7,
-      "durationMs": 174
+      "durationMs": 39
     },
     {
       "kind": "click",
       "label": "toggleHostThemeBtn",
-      "startMs": 9718,
-      "endMs": 9773,
+      "startMs": 10171,
+      "endMs": 10223,
       "point": {
         "x": 342.8,
         "y": 148.5,
@@ -257,13 +259,13 @@
         "button": "left"
       },
       "id": 8,
-      "durationMs": 55
+      "durationMs": 52
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 9773,
-      "endMs": 16413,
+      "startMs": 10223,
+      "endMs": 16863,
       "durationMs": 6640,
       "data": {
         "cueIndex": 2,
@@ -276,8 +278,8 @@
     {
       "kind": "screenshot",
       "label": "03-host-embed-demo",
-      "startMs": 16879,
-      "endMs": 16964,
+      "startMs": 17327,
+      "endMs": 17779,
       "data": {
         "slug": "03-host-embed-demo",
         "narrative": "Standalone third-party host embedding demo",
@@ -285,7 +287,7 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 85
+      "durationMs": 452
     }
   ]
 }

@@ -3,8 +3,8 @@
   "slug": "02-segmentation-ribbon",
   "title": "Multi-Layer Parse Tree & Competing Hypotheses",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:45:22.041Z",
-  "clockOriginEpochMs": 1797615903742,
+  "generatedAt": "2026-12-25T04:04:57.590Z",
+  "clockOriginEpochMs": 1798171478211,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,15 +13,15 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 16800,
-    "rawVideoDurationMs": 16280
+    "durationMs": 18960,
+    "rawVideoDurationMs": 18440
   },
   "segments": {
     "introSplash": null,
     "gameplay": {
       "startMs": 0,
-      "endMs": 16800,
-      "durationMs": 16800,
+      "endMs": 18960,
+      "durationMs": 18960,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -36,16 +36,16 @@
       {
         "title": "Load XKCD Tr0ub4dor&3 Preset",
         "status": "passed",
-        "startMs": 784,
-        "endMs": 8586,
-        "durationMs": 7802
+        "startMs": 722,
+        "endMs": 9168,
+        "durationMs": 8446
       },
       {
         "title": "Compare Competing Hypotheses",
         "status": "passed",
-        "startMs": 8586,
-        "endMs": 15658,
-        "durationMs": 7072
+        "startMs": 9168,
+        "endMs": 16903,
+        "durationMs": 7735
       }
     ]
   },
@@ -53,8 +53,8 @@
     {
       "kind": "click",
       "label": "XKCD CLASSIC Tr0ub4dor&3",
-      "startMs": 784,
-      "endMs": 944,
+      "startMs": 722,
+      "endMs": 867,
       "point": {
         "x": 551.4,
         "y": 376,
@@ -80,13 +80,13 @@
         "button": "left"
       },
       "id": 1,
-      "durationMs": 160
+      "durationMs": 145
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 957,
-      "endMs": 7677,
+      "startMs": 879,
+      "endMs": 7599,
       "durationMs": 6720,
       "data": {
         "cueIndex": 1,
@@ -99,8 +99,8 @@
     {
       "kind": "screenshot",
       "label": "01-stacked-ribbon",
-      "startMs": 8156,
-      "endMs": 8586,
+      "startMs": 8070,
+      "endMs": 9168,
       "data": {
         "slug": "01-stacked-ribbon",
         "narrative": "Stacked transducer layers for Tr0ub4dor&3",
@@ -108,13 +108,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 430
+      "durationMs": 1098
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 8839,
-      "endMs": 14519,
+      "startMs": 9400,
+      "endMs": 15080,
       "durationMs": 5680,
       "data": {
         "cueIndex": 2,
@@ -127,8 +127,8 @@
     {
       "kind": "screenshot",
       "label": "02-pinned-hypothesis",
-      "startMs": 14998,
-      "endMs": 15460,
+      "startMs": 15555,
+      "endMs": 16728,
       "data": {
         "slug": "02-pinned-hypothesis",
         "narrative": "Pinned alternative hypothesis on ribbon",
@@ -136,13 +136,13 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 462
+      "durationMs": 1173
     },
     {
       "kind": "click",
       "label": "resetPreviewBtn",
-      "startMs": 15460,
-      "endMs": 15658,
+      "startMs": 16728,
+      "endMs": 16903,
       "point": {
         "x": 595.3,
         "y": -1133.1,
@@ -169,7 +169,7 @@
         "button": "left"
       },
       "id": 6,
-      "durationMs": 198
+      "durationMs": 175
     }
   ]
 }

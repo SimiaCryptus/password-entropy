@@ -3,7 +3,7 @@
   "slug": "01-naive-vs-honest",
   "title": "Naive Entropy vs. Honest MDL Entropy",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:44:59.731Z",
+  "generatedAt": "2026-12-25T04:04:38.139Z",
   "stats": {
     "sectionsTotal": 4,
     "sectionsPassed": 3,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 24.08,
+    "durationSec": 25.84,
     "cueCount": 3
   },
   "timelineRelPath": "timeline.json",

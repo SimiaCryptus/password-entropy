@@ -1,8 +1,8 @@
 1
-00:00:01,012 --> 00:00:12,452
+00:00:00,909 --> 00:00:12,349
 When an attacker knows your previous password Summer2024!, rotating to Summer2025! collapses to a single edit-distance segment.
 
 2
-00:00:13,622 --> 00:00:20,022
+00:00:14,279 --> 00:00:20,679
 Blinding the attacker by disabling keyboard-walk awareness shows how security depends on adversary knowledge.
 

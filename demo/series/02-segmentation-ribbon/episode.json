@@ -3,7 +3,7 @@
   "slug": "02-segmentation-ribbon",
   "title": "Multi-Layer Parse Tree & Competing Hypotheses",
   "projectName": "Honest Password Entropy",
-  "generatedAt": "2026-12-18T17:45:22.042Z",
+  "generatedAt": "2026-12-25T04:04:57.591Z",
   "stats": {
     "sectionsTotal": 3,
     "sectionsPassed": 2,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 16.8,
+    "durationSec": 18.96,
     "cueCount": 2
   },
   "timelineRelPath": "timeline.json",
